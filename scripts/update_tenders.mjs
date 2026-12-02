@@ -25,13 +25,19 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { fetchOsceCandidates } from "./osce_source.mjs";
 import { fetchUngmCandidates } from "./ungm_source.mjs";
-import { sendWechat } from "./notify.mjs";
+import { sendWechat, buildReminderMessage } from "./notify.mjs";
+import { fetchTedCandidates } from "./ted_source.mjs";
+import { collectDeadlineReminders, formatLeft } from "./reminders.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DATA_PATH = path.join(__dirname, "..", "data.json");
 
+// DIRECT_ONLY=1: lightweight run (every few hours) that only hits the free official
+// sources (OSCE / World Bank / UNGM / TED), skips Bocha search + model, and only
+// writes data.json when something actually changed.
+const DIRECT_ONLY = /^(1|true)$/i.test(process.env.DIRECT_ONLY || "");
 const BOCHA_API_KEY = process.env.BOCHA_API_KEY;
-if (!BOCHA_API_KEY) {
+if (!BOCHA_API_KEY && !DIRECT_ONLY) {
   console.error("Missing BOCHA_API_KEY environment variable.");
   process.exit(1);
 }
@@ -58,13 +64,29 @@ const INTL_QUERIES = [
   "site:bidsinfo.com printing textbooks tender"
 ];
 
+// National ministries of education / national e-procurement portals, in the
+// languages those portals publish in. Search engines cover these thinly, so this
+// is a broad net, not a guarantee of full coverage.
+const MINISTRY_QUERIES = [
+  "Ministry of Education invitation to bid printing and delivery of textbooks 2026",
+  "Ministry of Education tender printing teachers guides learners books Africa",
+  "Ministry of Education tender printing textbooks Asia Pacific Caribbean",
+  "appel d'offres Ministère de l'Éducation impression manuels scolaires 2026",
+  "licitación Ministerio de Educación impresión libros de texto 2026",
+  "licitação Ministério da Educação impressão livros didáticos 2026",
+  "مناقصة وزارة التربية والتعليم طباعة الكتب المدرسية 2026",
+  "тендер Министерство образования печать учебников 2026",
+  "lelang Kementerian Pendidikan pencetakan buku teks 2026",
+  "e-procurement textbooks printing tender site:go.ke OR site:gov.zm OR site:gov.ng OR site:go.tz OR site:gov.gh OR site:go.ug"
+];
+
 const DOMESTIC_QUERIES = [
   "教材印刷 公开招标 招标公告 预算金额 万元 site:gov.cn",
   "教辅资料印刷服务 招标公告 预算金额 万元 site:gov.cn",
   "学校 教材 教辅 印刷 采购公告 预算金额 万元 site:gov.cn"
 ];
 
-const SEARCH_QUERIES = [...INTL_QUERIES, ...DOMESTIC_QUERIES];
+const SEARCH_QUERIES = [...INTL_QUERIES, ...MINISTRY_QUERIES, ...DOMESTIC_QUERIES];
 
 // Generic document-sharing / content-farm sites that frequently host unrelated,
 // re-uploaded PDFs (procurement guides, textbooks, etc.) with no connection to a
@@ -381,6 +403,7 @@ SOURCE QUALITY RULES (read carefully — this has been a recurring error):
 - A search result is only usable if it is an ACTUAL, SPECIFIC tender/procurement notice: it must reference a specific bid/reference number, a specific deadline, specific submission instructions, or a specific named buyer with a specific requirement. General guides, policy documents, training materials, handbooks, glossaries, news articles about a topic, case studies, program impact reports, academic papers/book chapters, or "how procurement works" explainers are NOT tenders — do not create a project from them even if they mention textbooks/printing/World Bank/UNICEF, and even if they are hosted on the organization's own official domain (e.g. a UNICEF case-study PDF at unicef.org/media/... is not a tender just because it's on unicef.org).
 - NEVER use a result from a generic document-sharing / content-farm site as a source — these host random re-uploaded PDFs with no connection to a live tender and are not authoritative. Examples of domains to always reject: 原创力文档, 道客巴巴, 豆丁网, 百度文库, book118, max.book118.com, docin.com, wenku.baidu.com, coggle/slideshare-style generic upload sites. If the "link" domain looks like a generic document repository rather than an official organization/government/procurement platform, do not use it.
 - Prefer results whose domain matches the organization's own official site (ungm.org, unicef.org, worldbank.org, adb.org, unesco.org, unhcr.org, unrwa.org, ted.europa.eu, dgmarket.com, devex.com, developmentaid.org, gov.cn / *.gov.cn / 中国政府采购网 and similar official government procurement portals).
+- Tenders issued by a NATIONAL MINISTRY OF EDUCATION (or its textbook board / curriculum agency) of any non-Chinese country are in scope and are "international". Official domains (e.g. *.go.ke, *.gov.zm, *.gov.ng, *.go.tz, *.gov.gh, *.go.ug, *.gob.*, *.gouv.*, *.edu.*, national e-procurement portals such as ZPPA, PPIP, PhilGEPS, NeST, Umucyo) count as primary sources. Set "issuer" to the ministry and "sourcePlatform" to the portal where it was published; funding by a donor (World Bank, GPE, FCDO...) goes in "fundingSource".
 - When unsure whether a result is a real, specific, current tender vs. background/reference material, leave it out rather than guessing.
 - Some sources (e.g. bidsinfo.com and similar paid tender-aggregator sites) show only a summary publicly — title, country, closing date, reference number — and gate full details (buyer name, contact, full scope) behind a paid login. It's fine to create an entry from just the public summary IF it clearly names a specific tender with a specific closing date, but you MUST: (a) only fill in the fields you can actually see (leave the rest blank), (b) note in "openQuestions" or "notes" that full details require logging into the source site, and (c) never grade it A — treat it as B/C at most since eligibility and scope can't be confirmed without the gated content.
 
@@ -592,13 +615,16 @@ async function main() {
   const osceResultPromise = fetchOsceCandidates({ fetchWithTimeout });
   // UNGM public notices: also a direct, search-free source (no login used).
   const ungmResultPromise = fetchUngmCandidates({ fetchWithTimeout });
+  // TED (EU official notices): another free, search-free source.
+  const tedResultPromise = fetchTedCandidates({ fetchWithTimeout });
 
-  console.log("Running web searches...");
+  console.log(DIRECT_ONLY ? "DIRECT_ONLY mode: skipping web searches and the model call." : "Running web searches...");
+  const queriesToRun = DIRECT_ONLY ? [] : SEARCH_QUERIES;
 
   let searchHits = [];
   const BATCH_SIZE = 4;
-  for (let i = 0; i < SEARCH_QUERIES.length; i += BATCH_SIZE) {
-    const batch = SEARCH_QUERIES.slice(i, i + BATCH_SIZE);
+  for (let i = 0; i < queriesToRun.length; i += BATCH_SIZE) {
+    const batch = queriesToRun.slice(i, i + BATCH_SIZE);
     const batchResults = await Promise.all(batch.map(q => bochaWebSearch(q)));
     batchResults.forEach((hits, j) => {
       console.log(`  "${batch[j]}" -> ${hits.length} results`);
@@ -614,6 +640,9 @@ async function main() {
   const ungmResult = await ungmResultPromise;
   const ungmCandidates = ungmResult.items;
   const ungmError = ungmResult.error;
+  const tedResult = await tedResultPromise;
+  const tedCandidates = tedResult.items;
+  const tedError = tedResult.error;
 
   // Drop known generic document-sharing / content-farm domains before they ever reach the model
   const beforeBlock = searchHits.length;
@@ -649,7 +678,7 @@ async function main() {
     console.log(`Kept at most ${MAX_HITS_PER_QUERY} results per query: ${beforePerQuery} -> ${searchHits.length}.`);
   }
 
-  const MAX_HITS_FOR_MODEL = 50;
+  const MAX_HITS_FOR_MODEL = 80;
   let trimmedHits = searchHits.map(h => ({
     ...h,
     content: h.content ? String(h.content).slice(0, 200) : h.content
@@ -663,10 +692,10 @@ async function main() {
   // "No changes found" run can be told apart from "nothing relevant was searched".
   console.log(`Search results sent to the model (${trimmedHits.length}):`);
   trimmedHits.forEach((h, i) => console.log(`  [${i + 1}] ${String(h.title || "").slice(0, 70)} | ${String(h.link || "").slice(0, 90)}`));
-  console.log("Calling Bocha Model API (DeepSeek V4) to extract...");
+  if (!DIRECT_ONLY) console.log("Calling Bocha Model API (DeepSeek V4) to extract...");
   let raw2 = "";
   try {
-    raw2 = await bochaChat(buildPrompt(projects, trimmedHits));
+    raw2 = DIRECT_ONLY ? "" : await bochaChat(buildPrompt(projects, trimmedHits));
   } catch (e) {
     // Don't let an inference-step failure take down the whole run: the
     // World Bank official-dataset candidates below don't depend on this
@@ -700,7 +729,7 @@ async function main() {
       console.warn("Raw output was:", raw2.slice(0, 2000));
     }
   } else {
-    console.warn("No JSON object found in GLM output. Raw output:", raw2.slice(0, 2000));
+    if (!DIRECT_ONLY) console.warn("No JSON object found in GLM output. Raw output:", raw2.slice(0, 2000));
   }
 
   let changed = false;
@@ -907,6 +936,25 @@ function normalizeNameOnlyKey(name) {
     console.log(`Added new project #${item.id} (UNGM public notices): ${item.projectName}`);
   }
 
+  // Merge TED (EU) candidates. Same dedup as the other direct sources.
+  for (const item of tedCandidates) {
+    if (existingUrls.has(item.sourceUrl)) continue;
+    const refKey = String(item.projectNo || "").trim().toLowerCase();
+    if (refKey && existingProjectNos.has(refKey)) continue;
+    const nameKey = normalizeKey(item.projectName, item.issuer);
+    if (nameKey && existingNameKeys.has(nameKey)) continue;
+    if (isMirroredDuplicate(item)) continue;
+    item.id = nextId++;
+    sanityCheckGrade(item);
+    projects.push(item);
+    existingUrls.add(item.sourceUrl);
+    if (refKey) existingProjectNos.add(refKey);
+    if (nameKey) existingNameKeys.add(nameKey);
+    trackNameKeys(item);
+    changed = true;
+    console.log(`Added new project #${item.id} (TED): ${item.projectName}`);
+  }
+
   // The same OSCE tender often also shows up on aggregators (e.g. BidsInfo) under a
   // slightly different title ("...Textbook" vs "...Textbook for the OSCE Project
   // Co-ordinator in Uzbekistan"), which exact-name dedup misses. Compare loosely
@@ -976,14 +1024,45 @@ function normalizeNameOnlyKey(name) {
   if (changed) {
     data.projects = projects;
   }
-  data.lastUpdated = new Date().toISOString();
+
+  // Deadline reminders (A/B-grade, still open): once at <=72h, once at <=24h.
+  // Flags live on each project (reminded.d3/d1). Projects that were just announced
+  // as "new" this run only get their flags set, not a second message.
+  const dashboardUrl = (() => {
+    const [owner, name] = String(process.env.GITHUB_REPOSITORY || "").split("/");
+    return process.env.DASHBOARD_URL || (owner && name ? `https://${owner}.github.io/${name}/` : "");
+  })();
+  const newIdsThisRun = new Set(projects.filter(p => (p.id || 0) >= firstNewId).map(p => p.id));
+  const priorReminded = new Map(projects.map(p => [p.id, p.reminded ? { ...p.reminded } : undefined]));
+  const remindedBefore = JSON.stringify(projects.map(p => p.reminded || null));
+  const reminders = collectDeadlineReminders(projects, Date.now(), newIdsThisRun);
+  if (reminders.length) {
+    try {
+      const r = await sendWechat({ fetchWithTimeout, message: buildReminderMessage(reminders, { dashboardUrl, formatLeft }) });
+      if (!r.sent) {
+        // Not delivered (no channel configured, or send failed): undo the flags so it is retried next run.
+        for (const { project: p } of reminders) {
+          if (priorReminded.get(p.id) === undefined) delete p.reminded; else p.reminded = priorReminded.get(p.id);
+        }
+      }
+    } catch (e) {
+      console.warn("Reminder step failed (ignored):", String(e && e.message || e).slice(0, 200));
+      for (const { project: p } of reminders) {
+        if (priorReminded.get(p.id) === undefined) delete p.reminded; else p.reminded = priorReminded.get(p.id);
+      }
+    }
+  }
+  if (JSON.stringify(projects.map(p => p.reminded || null)) !== remindedBefore) changed = true;
+
+  const prevHealth = data.searchHealth;
+  if (!DIRECT_ONLY || changed) data.lastUpdated = new Date().toISOString();
 
   // Record whether the search/inference services actually worked this run.
   const allSearchesFailed = searchStats.attempted > 0 && searchStats.failed === searchStats.attempted;
   const modelAuthFailed = !!modelError && AUTH_OR_QUOTA.test(modelError);
   let healthStatus = "ok";
   if (allSearchesFailed || modelAuthFailed) healthStatus = "down";
-  else if (searchStats.failed > 0 || modelError || osceError || ungmError) healthStatus = "degraded";
+  else if (searchStats.failed > 0 || modelError || osceError || ungmError || tedError) healthStatus = "degraded";
   const quotaLikely = searchStats.authFailed > 0 || modelAuthFailed;
   // OSCE is a direct fetch, so a failure there (network error, or the list page
   // parsing to 0 rows because its markup changed) must be visible, not silent.
@@ -996,6 +1075,10 @@ function normalizeNameOnlyKey(name) {
   if (ungmError) directNotes.push({
     zh: "UNGM官方网站本次拒绝了自动抓取（GitHub服务器常被UNGM拦截），本次未直接覆盖UNGM；其余渠道不受影响，建议同时在UNGM里设置邮件提醒。",
     en: "UNGM refused the automated fetch this run (it often blocks GitHub's servers), so UNGM was NOT directly covered; other sources are unaffected. Consider setting up email alerts inside UNGM as well."
+  });
+  if (tedError) directNotes.push({
+    zh: "欧盟TED官方公告库本次抓取失败，本次未覆盖TED，请检查 Actions 日志。",
+    en: "The EU TED notice fetch failed this run, so TED was NOT covered — check the Actions log."
   });
   const osceNote = directNotes.length
     ? { zh: directNotes.map(n => n.zh).join(" "), en: directNotes.map(n => n.en).join(" ") }
@@ -1026,17 +1109,19 @@ function normalizeNameOnlyKey(name) {
     console.error(`SEARCH HEALTH: ${healthStatus} (searches failed ${searchStats.failed}/${searchStats.attempted}${modelError ? `; model error: ${modelError.slice(0, 120)}` : ""})`);
   }
 
-  await writeFile(DATA_PATH, JSON.stringify(data, null, 2) + "\n", "utf8");
-  console.log(changed ? "data.json updated." : "No changes found; refreshed timestamp only.");
+  if (DIRECT_ONLY) data.searchHealth = prevHealth; // the daily full run owns search health
+  if (!DIRECT_ONLY || changed) {
+    await writeFile(DATA_PATH, JSON.stringify(data, null, 2) + "\n", "utf8");
+    console.log(changed ? "data.json updated." : "No changes found; refreshed timestamp only.");
+  } else {
+    console.log("DIRECT_ONLY: nothing new; data.json left untouched.");
+  }
 
   // WeChat notice: only for projects added this run that are still open and worth
   // acting on (grade A/B). Never throws, never fails the run.
   try {
     const fresh = projects.filter(p => (p.id || 0) >= firstNewId && (p.grade === "A" || p.grade === "B"));
     if (fresh.length) {
-      const repo = process.env.GITHUB_REPOSITORY || "";
-      const [owner, name] = repo.split("/");
-      const dashboardUrl = process.env.DASHBOARD_URL || (owner && name ? `https://${owner}.github.io/${name}/` : "");
       await sendWechat({ fetchWithTimeout, items: fresh, dashboardUrl, health: data.searchHealth });
     } else {
       console.log("Notify: no new A/B-grade projects this run; nothing to send.");

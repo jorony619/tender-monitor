@@ -4,12 +4,20 @@ on:
   schedule:
     # 01:00 UTC = 09:00 Beijing time, every day
     - cron: "0 1 * * *"
+    # Every 4 hours (05/09/13/17/21 UTC): light run that only checks the free official
+    # sources (OSCE / World Bank / UNGM / TED) and sends deadline reminders. No Bocha cost.
+    - cron: "0 5,9,13,17,21 * * *"
   workflow_dispatch:      # lets you click "Run workflow" manually in the Actions tab
     inputs:
       test_notify:
         description: "Only send a test WeChat message (skips the tender search)"
         type: boolean
         default: false
+
+# Never let two runs push data.json at the same time.
+concurrency:
+  group: tender-update
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -19,6 +27,12 @@ permissions:
 jobs:
   refresh-data:
     runs-on: ubuntu-latest
+    env:
+      # "1" only for the every-4-hours schedule; manual runs and the daily 01:00 UTC run are full runs
+      DIRECT_ONLY: ${{ (github.event_name == 'schedule' && github.event.schedule != '0 1 * * *') && '1' || '' }}
+    outputs:
+      skip_deploy: ${{ steps.commit.outputs.skip_deploy }}
+      direct: ${{ steps.commit.outputs.direct }}
     steps:
       - uses: actions/checkout@v4
 
@@ -45,16 +59,28 @@ jobs:
         run: node scripts/update_tenders.mjs
 
       - name: Commit changes if any
+        id: commit
         if: ${{ github.event.inputs.test_notify != 'true' }}
         run: |
           git config user.name "tender-watch-bot"
           git config user.email "actions@users.noreply.github.com"
           git add data.json
-          git diff --cached --quiet || git commit -m "Auto-update tender data [skip ci]"
-          git push
+          if git diff --cached --quiet; then
+            COMMITTED=false
+          else
+            git commit -m "Auto-update tender data [skip ci]"
+            git push
+            COMMITTED=true
+          fi
+          if [ -n "$DIRECT_ONLY" ]; then
+            echo "direct=true" >> "$GITHUB_OUTPUT"
+            # light runs only redeploy the page when data.json actually changed
+            if [ "$COMMITTED" = "false" ]; then echo "skip_deploy=true" >> "$GITHUB_OUTPUT"; fi
+          fi
 
   deploy-pages:
     needs: refresh-data
+    if: ${{ needs.refresh-data.outputs.skip_deploy != 'true' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -69,7 +95,8 @@ jobs:
   # Turns the run red (and triggers GitHub's failure email) when the search
   # services were down this run, even though data.json was still published.
   health-check:
-    needs: deploy-pages
+    needs: [refresh-data, deploy-pages]
+    if: ${{ needs.refresh-data.outputs.direct != 'true' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
