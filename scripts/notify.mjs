@@ -42,6 +42,20 @@ export function buildMessage(items, { dashboardUrl = "", health = null } = {}) {
   return { title, body: lines.join("\n").trim() };
 }
 
+/** 截止提醒消息 */
+export function buildReminderMessage(entries, { dashboardUrl = "", formatLeft = (h) => `${Math.round(h)}小时` } = {}) {
+  const title = `截止提醒：${entries.length} 个项目即将截止`;
+  const lines = [];
+  for (const { project: p, hoursLeft } of entries.slice(0, MAX_ITEMS_IN_MESSAGE)) {
+    lines.push(`[${p.grade}] ${p.projectName}`);
+    lines.push(`  还剩${formatLeft(hoursLeft)}（北京时间 ${p.deadlineBeijing}）| ${[p.issuer, p.country && (p.country.zh || p.country.en)].filter(Boolean).join(" | ")}`);
+    if (p.sourceUrl) lines.push(`  ${p.sourceUrl}`);
+    lines.push("");
+  }
+  if (dashboardUrl) lines.push(`看板：${dashboardUrl}`);
+  return { title, body: lines.join("\n").trim() };
+}
+
 async function postJson(fetchFn, url, payload) {
   const res = await fetchFn(url, {
     method: "POST",
@@ -56,15 +70,15 @@ async function postJson(fetchFn, url, payload) {
 /**
  * @returns {Promise<{sent:boolean, channel:string|null, error?:string}>} 永不抛异常
  */
-export async function sendWechat({ fetchWithTimeout, items, dashboardUrl = "", health = null, env = process.env, logger = console }) {
+export async function sendWechat({ fetchWithTimeout, items, message = null, dashboardUrl = "", health = null, env = process.env, logger = console }) {
   const channel = pickChannel(env);
   if (!channel) {
     logger.log("Notify: no WeChat channel configured (SERVERCHAN_KEY / PUSHPLUS_TOKEN / WECOM_WEBHOOK); skipping.");
     return { sent: false, channel: null };
   }
-  if (!items || !items.length) return { sent: false, channel };
+  if (!message && (!items || !items.length)) return { sent: false, channel };
 
-  const { title, body } = buildMessage(items, { dashboardUrl, health });
+  const { title, body } = message || buildMessage(items, { dashboardUrl, health });
   try {
     if (channel === "serverchan") {
       const key = encodeURIComponent(env.SERVERCHAN_KEY);
@@ -84,7 +98,7 @@ export async function sendWechat({ fetchWithTimeout, items, dashboardUrl = "", h
       let j = null; try { j = JSON.parse(text); } catch { /* 非 JSON */ }
       if (j && j.errcode !== undefined && j.errcode !== 0) throw new Error(`企业微信 returned errcode ${j.errcode}: ${j.errmsg || ""}`);
     }
-    logger.log(`Notify: sent ${items.length} new project(s) via ${channel}.`);
+    logger.log(`Notify: sent "${title}" via ${channel}.`);
     return { sent: true, channel };
   } catch (e) {
     // 不打印完整 URL/密钥，只打印错误信息
