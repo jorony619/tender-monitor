@@ -26,7 +26,8 @@ export const TED_CPV = ["22100000", "22110000", "22111000", "22112000", "2211300
 // rejects a field name (HTTP 400 "unsupported value") we retry with the minimal set so a
 // wrong guess degrades gracefully (no deadline/country) instead of losing the whole source.
 const FIELD_SETS = [
-  ["publication-number", "notice-title", "buyer-name", "organisation-country-buyer", "publication-date", "deadline-receipt-tender-date-lot"],
+  ["publication-number", "notice-title", "buyer-name", "organisation-country-buyer", "publication-date", "deadline-receipt-tender-date-lot", "notice-type"],
+  ["publication-number", "notice-title", "buyer-name", "publication-date", "deadline-receipt-tender-date-lot", "notice-type"],
   ["publication-number", "notice-title", "buyer-name", "publication-date"]
 ];
 
@@ -39,6 +40,17 @@ export function decodeEntities(t) {
 }
 export function isTextbookNotice(title) {
   return TEXTBOOK_RE.test(decodeEntities(title));
+}
+
+/**
+ * TED also publishes RESULT notices (contract award "can-*", modifications, prior information).
+ * Those are not open tenders. A real open call for tenders is a contract notice ("cn-*", or a
+ * prior-information notice used as a call for competition "pin-cfc-*") with a future submission deadline.
+ */
+export function isOpenCallType(noticeType) {
+  const t = pickText(noticeType).toLowerCase();
+  if (!t) return null; // unknown: decided by the deadline rule alone
+  return /^cn-|^pin-cfc|^qu-/.test(t);
 }
 
 /** 多语言字段 {eng:[...]/"..." , fra:...} → 一个字符串，优先英文 */
@@ -198,14 +210,19 @@ export async function fetchTedCandidates({ fetchWithTimeout, today, logger = con
   const seenTitles = new Set();
   const items = [];
   let skippedExpired = 0;
+  let skippedResults = 0;
   for (const n of notices) {
     const title = decodeEntities(pickText(n["notice-title"]));
     const pubNo = pickText(n["publication-number"]);
     if (!title || !pubNo || seen.has(pubNo)) continue;
     seen.add(pubNo);
     if (!isTextbookNotice(title)) continue;
+    const open = isOpenCallType(n["notice-type"]);
+    if (open === false) { skippedResults++; continue; } // award / modification / prior-information notice
     const dl = parseTedDate(n["deadline-receipt-tender-date-lot"] || n["deadline-receipt-tenders-date-lot"]);
-    if (dl && dl.ymd < todayYmd) { skippedExpired++; continue; }
+    // No submission deadline = not an open call (award notices have none); past deadline = closed.
+    if (!dl) { skippedResults++; continue; }
+    if (dl.ymd < todayYmd) { skippedExpired++; continue; }
     // e.g. dozens of identical "Dynamic Purchasing System for school books" notices, one per school
     const titleKey = title.toLowerCase().replace(/\s+/g, " ");
     if (seenTitles.has(titleKey)) continue;
@@ -213,7 +230,7 @@ export async function fetchTedCandidates({ fetchWithTimeout, today, logger = con
     items.push(tedToProject(n, todayYmd));
     if (items.length >= MAX_ITEMS) break;
   }
-  if (skippedExpired) logger.log(`  ${skippedExpired} textbook notice(s) skipped (deadline already passed).`);
+  if (skippedExpired || skippedResults) logger.log(`  skipped ${skippedExpired} closed and ${skippedResults} result/no-deadline textbook notice(s).`);
   logger.log(`  ${items.length} textbook/school-book notice(s) kept.`);
   return { items, listed: notices.length, error: null };
 }
@@ -232,7 +249,8 @@ export function pruneTedRows(projects, todayYmd) {
     const untouched = /新发现|已过期|Newly discovered|Expired/i.test(st);
     const dl = String(p.deadlineBeijing || "").slice(0, 10);
     const expired = dl && dl < todayYmd;
-    if (untouched && (!isTextbookNotice(p.projectName) || expired)) { projects.splice(i, 1); removed++; }
+    // no deadline = almost certainly a result (award) notice added by the earlier version
+    if (untouched && (!isTextbookNotice(p.projectName) || expired || !/\d{4}-\d{2}-\d{2}/.test(String(p.deadlineBeijing || "")))) { projects.splice(i, 1); removed++; }
   }
   // Same notice repeated once per buyer (e.g. one DPS per Irish school): keep the first, drop untouched repeats.
   const seenTitle = new Set();

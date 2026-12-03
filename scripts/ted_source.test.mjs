@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { fetchTedCandidates, parseTedDate, pickText, tedToProject, isTextbookNotice, pruneTedRows } from "./ted_source.mjs";
+import { fetchTedCandidates, parseTedDate, pickText, tedToProject, isTextbookNotice, pruneTedRows, isOpenCallType } from "./ted_source.mjs";
 
 const log = { log() {}, warn() {} };
 const NOTICES = { notices: [
@@ -35,12 +35,12 @@ test("falls back to the minimal field set when TED rejects a field name", async 
   const bodies = [];
   const f = async (url, o) => {
     const b = JSON.parse(o.body); bodies.push(b.fields.length);
-    if (b.fields.includes("deadline-receipt-tender-date-lot")) return { ok: false, status: 400, text: async () => '{"message":"Parameter \'fields\' contains unsupported value"}' };
-    return ok({ notices: [{ "publication-number": "9-2026", "notice-title": "Greece – Textbooks – Printing of textbooks", "buyer-name": "Ministry of Education", "publication-date": "2026-11-20" }] });
+    if (b.fields.includes("organisation-country-buyer") || b.fields.includes("notice-type")) return { ok: false, status: 400, text: async () => '{"message":"Parameter \'fields\' contains unsupported value"}' };
+    return ok({ notices: [{ "publication-number": "9-2026", "notice-title": "Greece – Textbooks – Printing of textbooks", "buyer-name": "Ministry of Education", "publication-date": "2026-11-20", "deadline-receipt-tender-date-lot": "2027-01-15" }] });
   };
   const r = await fetchTedCandidates({ fetchWithTimeout: f, today: "2026-12-02", logger: log });
   assert.equal(r.error, null); assert.ok(!r.blocked);
-  assert.deepEqual(bodies, [6, 4]);
+  assert.deepEqual(bodies, [7, 6, 4]);
   assert.equal(r.items.length, 1);
 });
 
@@ -60,9 +60,24 @@ test("scope filter: only textbook notices, no expired, no duplicates, hard cap",
 test("entities decoded; prune removes junk and expired but keeps good rows", () => {
   const row = (id, name, dl, st = "新发现") => ({ id, sourcePlatform: "TED 欧盟官方招标库", sourceUrl: "https://ted.europa.eu/x" + id, projectName: name, deadlineBeijing: dl, status: { zh: st, en: "x" } });
   const ps = [row(1, "France – Printing services – Le Mag", "2026-12-20 23:59"), row(2, "Ireland – School books – DPS", "2026-12-20 23:59"),
+    row(7, "Ireland – School books – award, no deadline", ""),
     row(3, "Spain – Textbooks – old", "2026-11-01 23:59"), row(4, "France – Printing services – tracked by user", "2026-12-20 23:59", "跟进中"),
     { id: 5, sourcePlatform: "OSCE", sourceUrl: "https://procurement.osce.org/x", projectName: "Printing", status: { zh: "新发现" } }];
   ps.push(row(6, "Ireland – School books – DPS", "2026-12-20 23:59"));
-  assert.equal(pruneTedRows(ps, "2026-12-03"), 3);
+  assert.equal(pruneTedRows(ps, "2026-12-03"), 4);
   assert.deepEqual(ps.map(p => p.id).sort(), [2, 4, 5]);
+});
+
+test("award/result notices and notices without a deadline are not tenders", async () => {
+  assert.equal(isOpenCallType("can-standard"), false);
+  assert.equal(isOpenCallType(["cn-standard"]), true);
+  assert.equal(isOpenCallType(undefined), null);
+  const base = { "notice-title": "Ireland – School books – DPS", "buyer-name": "B" };
+  const list = [
+    { ...base, "publication-number": "1-2026", "notice-type": "can-standard", "deadline-receipt-tender-date-lot": ["2027-02-01"] },
+    { ...base, "notice-title": "Ireland – School books – no deadline", "publication-number": "2-2026", "notice-type": "cn-standard" },
+    { ...base, "notice-title": "Netherlands – School books – open", "publication-number": "3-2026", "notice-type": "cn-standard", "deadline-receipt-tender-date-lot": ["2027-02-01"] }
+  ];
+  const r = await fetchTedCandidates({ fetchWithTimeout: async () => ok({ notices: list }), today: "2026-12-03", logger: log });
+  assert.deepEqual(r.items.map(i => i.projectNo), ["3-2026"]);
 });
