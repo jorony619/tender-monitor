@@ -26,7 +26,7 @@ import { fileURLToPath } from "node:url";
 import { fetchOsceCandidates } from "./osce_source.mjs";
 import { fetchUngmCandidates } from "./ungm_source.mjs";
 import { sendWechat, buildReminderMessage } from "./notify.mjs";
-import { fetchTedCandidates } from "./ted_source.mjs";
+import { fetchTedCandidates, pruneTedRows } from "./ted_source.mjs";
 import { collectDeadlineReminders, formatLeft } from "./reminders.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -733,6 +733,9 @@ async function main() {
   }
 
   let changed = false;
+  // Remove rows added by the first, too-loose TED version (municipal printing, expired).
+  const prunedTed = pruneTedRows(projects, new Date().toISOString().slice(0, 10));
+  if (prunedTed) { console.log(`Pruned ${prunedTed} off-scope/expired TED row(s) added by an earlier version.`); changed = true; }
   const validLinks = new Set(searchHits.map(h => h.link));
 
 function sanityCheckGrade(item) {
