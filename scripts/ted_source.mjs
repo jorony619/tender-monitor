@@ -17,6 +17,7 @@
 import { isRelevant, EDU_RE } from "./osce_source.mjs";
 
 export const TED_ENDPOINT = "https://api.ted.europa.eu/v3/notices/search";
+const MAX_ITEMS = 15; // hard cap per run: this source must never flood the dashboard
 const UA = "tender-monitor/1.0 (+https://github.com/jorony619/tender-monitor)";
 
 // CPV：印刷书籍 / 学校用书 / 教科书 / 出版物 / 印刷与交付服务
@@ -28,6 +29,17 @@ const FIELD_SETS = [
   ["publication-number", "notice-title", "buyer-name", "organisation-country-buyer", "publication-date", "deadline-receipt-tender-date-lot"],
   ["publication-number", "notice-title", "buyer-name", "publication-date"]
 ];
+
+// TED titles look like "Country – CPV category (English) – original title". Plain municipal
+// printing (magazines, tickets, office printers...) is NOT what we want; only keep notices whose
+// CPV category or title is about textbooks / school books / learning materials.
+const TEXTBOOK_RE = /textbook|school\s?books?|schoolbook|workbook|learners?'?\s+(?:book|material)|learning materials?|teaching materials?|teacher'?s? guides?|educational (?:material|publication)/i;
+export function decodeEntities(t) {
+  return String(t || "").replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#0?39;|&apos;/g, "'").replace(/&lt;/g, "<").replace(/&gt;/g, ">");
+}
+export function isTextbookNotice(title) {
+  return TEXTBOOK_RE.test(decodeEntities(title));
+}
 
 /** 多语言字段 {eng:[...]/"..." , fra:...} → 一个字符串，优先英文 */
 export function pickText(v) {
@@ -72,7 +84,7 @@ export function parseTedDate(v) {
 
 export function tedToProject(n, todayYmd) {
   const pubNo = pickText(n["publication-number"]);
-  const title = pickText(n["notice-title"]);
+  const title = decodeEntities(pickText(n["notice-title"]));
   const buyer = pickText(n["buyer-name"]);
   const country = pickText(n["organisation-country-buyer"] || n["buyer-country"]);
   const dl = parseTedDate(n["deadline-receipt-tender-date-lot"] || n["deadline-receipt-tenders-date-lot"]);
@@ -183,16 +195,54 @@ export async function fetchTedCandidates({ fetchWithTimeout, today, logger = con
 
   logger.log(`  TED: ${notices.length} notice(s) parsed.`);
   const seen = new Set();
+  const seenTitles = new Set();
   const items = [];
+  let skippedExpired = 0;
   for (const n of notices) {
-    const title = pickText(n["notice-title"]);
+    const title = decodeEntities(pickText(n["notice-title"]));
     const pubNo = pickText(n["publication-number"]);
     if (!title || !pubNo || seen.has(pubNo)) continue;
     seen.add(pubNo);
-    // CPV 已限定为印刷类；标题再过一遍，排除明显无关的（如办公设备）
-    if (!isRelevant(title) && !EDU_RE.test(title)) continue;
+    if (!isTextbookNotice(title)) continue;
+    const dl = parseTedDate(n["deadline-receipt-tender-date-lot"] || n["deadline-receipt-tenders-date-lot"]);
+    if (dl && dl.ymd < todayYmd) { skippedExpired++; continue; }
+    // e.g. dozens of identical "Dynamic Purchasing System for school books" notices, one per school
+    const titleKey = title.toLowerCase().replace(/\s+/g, " ");
+    if (seenTitles.has(titleKey)) continue;
+    seenTitles.add(titleKey);
     items.push(tedToProject(n, todayYmd));
+    if (items.length >= MAX_ITEMS) break;
   }
-  logger.log(`  ${items.length} match printing/education keywords.`);
+  if (skippedExpired) logger.log(`  ${skippedExpired} textbook notice(s) skipped (deadline already passed).`);
+  logger.log(`  ${items.length} textbook/school-book notice(s) kept.`);
   return { items, listed: notices.length, error: null };
+}
+
+/**
+ * One-off cleanup for rows an earlier, looser version of this source added: remove TED rows
+ * that are untouched ("newly discovered") and are not textbook notices or are already expired.
+ * Returns the number of rows removed (mutates the array).
+ */
+export function pruneTedRows(projects, todayYmd) {
+  let removed = 0;
+  for (let i = projects.length - 1; i >= 0; i--) {
+    const p = projects[i];
+    if (!/TED/.test(String(p.sourcePlatform || "")) || !/ted\.europa\.eu/.test(String(p.sourceUrl || ""))) continue;
+    const st = p.status && typeof p.status === "object" ? `${p.status.zh} ${p.status.en}` : String(p.status || "");
+    const untouched = /新发现|已过期|Newly discovered|Expired/i.test(st);
+    const dl = String(p.deadlineBeijing || "").slice(0, 10);
+    const expired = dl && dl < todayYmd;
+    if (untouched && (!isTextbookNotice(p.projectName) || expired)) { projects.splice(i, 1); removed++; }
+  }
+  // Same notice repeated once per buyer (e.g. one DPS per Irish school): keep the first, drop untouched repeats.
+  const seenTitle = new Set();
+  for (let i = 0; i < projects.length; i++) {
+    const p = projects[i];
+    if (!/TED/.test(String(p.sourcePlatform || "")) || !/ted\.europa\.eu/.test(String(p.sourceUrl || ""))) continue;
+    const key = String(p.projectName || "").toLowerCase().replace(/\s+/g, " ");
+    const st = p.status && typeof p.status === "object" ? `${p.status.zh} ${p.status.en}` : String(p.status || "");
+    if (seenTitle.has(key) && /新发现|Newly discovered/i.test(st)) { projects.splice(i, 1); i--; removed++; continue; }
+    seenTitle.add(key);
+  }
+  return removed;
 }
