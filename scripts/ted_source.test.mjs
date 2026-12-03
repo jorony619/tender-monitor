@@ -62,6 +62,7 @@ test("entities decoded; prune removes junk and expired but keeps good rows", () 
   const ps = [row(1, "France – Printing services – Le Mag", "2026-12-20 23:59"), row(2, "Ireland – School books – DPS", "2026-12-20 23:59"),
     row(3, "Spain – Textbooks – old", "2026-11-01 23:59"), row(4, "France – Printing services – tracked by user", "2026-12-20 23:59", "跟进中"),
     { id: 5, sourcePlatform: "OSCE", sourceUrl: "https://procurement.osce.org/x", projectName: "Printing", status: { zh: "新发现" } }];
-  assert.equal(pruneTedRows(ps, "2026-12-03"), 2);
+  ps.push(row(6, "Ireland – School books – DPS", "2026-12-20 23:59"));
+  assert.equal(pruneTedRows(ps, "2026-12-03"), 3);
   assert.deepEqual(ps.map(p => p.id).sort(), [2, 4, 5]);
 });

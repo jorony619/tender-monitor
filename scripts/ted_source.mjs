@@ -234,5 +234,15 @@ export function pruneTedRows(projects, todayYmd) {
     const expired = dl && dl < todayYmd;
     if (untouched && (!isTextbookNotice(p.projectName) || expired)) { projects.splice(i, 1); removed++; }
   }
+  // Same notice repeated once per buyer (e.g. one DPS per Irish school): keep the first, drop untouched repeats.
+  const seenTitle = new Set();
+  for (let i = 0; i < projects.length; i++) {
+    const p = projects[i];
+    if (!/TED/.test(String(p.sourcePlatform || "")) || !/ted\.europa\.eu/.test(String(p.sourceUrl || ""))) continue;
+    const key = String(p.projectName || "").toLowerCase().replace(/\s+/g, " ");
+    const st = p.status && typeof p.status === "object" ? `${p.status.zh} ${p.status.en}` : String(p.status || "");
+    if (seenTitle.has(key) && /新发现|Newly discovered/i.test(st)) { projects.splice(i, 1); i--; removed++; continue; }
+    seenTitle.add(key);
+  }
   return removed;
 }
