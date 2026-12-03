@@ -4,7 +4,7 @@ import { fetchTedCandidates, parseTedDate, pickText, tedToProject } from "./ted_
 
 const log = { log() {}, warn() {} };
 const NOTICES = { notices: [
-  { "publication-number": "700001-2026", "notice-title": { eng: "Printing and delivery of school textbooks", fra: "Impression" }, "buyer-name": { eng: ["Ministry of Education of X"] }, "buyer-country": ["BEL"], "publication-date": "2026-11-20+01:00", "deadline-receipt-tenders-date-lot": ["2026-12-20T12:00:00+01:00"], links: { html: { ENG: "https://ted.europa.eu/en/notice/-/detail/700001-2026" } } },
+  { "publication-number": "700001-2026", "notice-title": { eng: "Printing and delivery of school textbooks", fra: "Impression" }, "buyer-name": { eng: ["Ministry of Education of X"] }, "organisation-country-buyer": ["BEL"], "publication-date": "2026-11-20+01:00", "deadline-receipt-tender-date-lot": ["2026-12-20T12:00:00+01:00"], links: { html: { ENG: "https://ted.europa.eu/en/notice/-/detail/700001-2026" } } },
   { "publication-number": "700002-2026", "notice-title": { eng: "Office furniture" }, "buyer-name": "Town hall", "publication-date": "2026-11-20", "deadline-receipt-tenders-date-lot": "2026-12-01" }
 ] };
 const ok = (j) => ({ ok: true, status: 200, json: async () => j, text: async () => JSON.stringify(j) });
@@ -29,4 +29,17 @@ test("4xx is quiet, 5xx/network is an error, never throws", async () => {
   assert.ok(r.error);
   r = await fetchTedCandidates({ fetchWithTimeout: async () => { throw new Error("net"); }, logger: log });
   assert.ok(r.error);
+});
+
+test("falls back to the minimal field set when TED rejects a field name", async () => {
+  const bodies = [];
+  const f = async (url, o) => {
+    const b = JSON.parse(o.body); bodies.push(b.fields.length);
+    if (b.fields.includes("deadline-receipt-tender-date-lot")) return { ok: false, status: 400, text: async () => '{"message":"Parameter \'fields\' contains unsupported value"}' };
+    return ok({ notices: [{ "publication-number": "9-2026", "notice-title": "Printing of textbooks", "buyer-name": "Ministry of Education", "publication-date": "2026-11-20" }] });
+  };
+  const r = await fetchTedCandidates({ fetchWithTimeout: f, today: "2026-12-02", logger: log });
+  assert.equal(r.error, null); assert.ok(!r.blocked);
+  assert.deepEqual(bodies, [6, 4]);
+  assert.equal(r.items.length, 1);
 });

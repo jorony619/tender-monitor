@@ -21,7 +21,13 @@ const UA = "tender-monitor/1.0 (+https://github.com/jorony619/tender-monitor)";
 
 // CPV：印刷书籍 / 学校用书 / 教科书 / 出版物 / 印刷与交付服务
 export const TED_CPV = ["22100000", "22110000", "22111000", "22112000", "22113000", "22120000", "79800000", "79810000", "79823000", "79824000"];
-const FIELDS = ["publication-number", "notice-title", "buyer-name", "buyer-country", "publication-date", "deadline-receipt-tenders-date-lot", "links"];
+// Field names as documented/used by TED's v3 API. The first set is what we want; if TED
+// rejects a field name (HTTP 400 "unsupported value") we retry with the minimal set so a
+// wrong guess degrades gracefully (no deadline/country) instead of losing the whole source.
+const FIELD_SETS = [
+  ["publication-number", "notice-title", "buyer-name", "organisation-country-buyer", "publication-date", "deadline-receipt-tender-date-lot"],
+  ["publication-number", "notice-title", "buyer-name", "publication-date"]
+];
 
 /** 多语言字段 {eng:[...]/"..." , fra:...} → 一个字符串，优先英文 */
 export function pickText(v) {
@@ -68,8 +74,8 @@ export function tedToProject(n, todayYmd) {
   const pubNo = pickText(n["publication-number"]);
   const title = pickText(n["notice-title"]);
   const buyer = pickText(n["buyer-name"]);
-  const country = pickText(n["buyer-country"]);
-  const dl = parseTedDate(n["deadline-receipt-tenders-date-lot"]);
+  const country = pickText(n["organisation-country-buyer"] || n["buyer-country"]);
+  const dl = parseTedDate(n["deadline-receipt-tender-date-lot"] || n["deadline-receipt-tenders-date-lot"]);
   const pub = parseTedDate(n["publication-date"]);
   const isOpen = dl ? dl.ymd >= todayYmd : true;
   const isEdu = EDU_RE.test(title) || /minist|educat|school|ministerio|éducation|bildung/i.test(buyer);
@@ -134,24 +140,35 @@ export async function fetchTedCandidates({ fetchWithTimeout, today, logger = con
   const notices = [];
   let blockedNote = null;
   try {
-    for (let page = 1; page <= 3; page++) {
-      const res = await fetchWithTimeout(TED_ENDPOINT, {
-        method: "POST",
-        headers: { "User-Agent": UA, "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ query, fields: FIELDS, page, limit: 50, scope: "ACTIVE", paginationMode: "PAGE_NUMBER" })
-      }, 30000);
-      if (!res.ok) {
-        const body = await res.text().catch(() => "");
-        if (res.status >= 400 && res.status < 500) {
-          blockedNote = `TED API answered ${res.status}: ${String(body).replace(/\s+/g, " ").slice(0, 300)}`;
-          break;
+    for (const fields of FIELD_SETS) {
+      notices.length = 0;
+      blockedNote = null;
+      let retryWithNextFields = false;
+      for (let page = 1; page <= 3; page++) {
+        const res = await fetchWithTimeout(TED_ENDPOINT, {
+          method: "POST",
+          headers: { "User-Agent": UA, "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({ query, fields, page, limit: 50, scope: "ACTIVE", paginationMode: "PAGE_NUMBER" })
+        }, 30000);
+        if (!res.ok) {
+          const body = await res.text().catch(() => "");
+          if (res.status >= 400 && res.status < 500) {
+            blockedNote = `TED API answered ${res.status}: ${String(body).replace(/\s+/g, " ").slice(0, 600)}`;
+            if (res.status === 400 && /fields/i.test(body)) retryWithNextFields = true;
+            break;
+          }
+          throw new Error(`${res.status} TED search`);
         }
-        throw new Error(`${res.status} TED search`);
+        const json = await res.json();
+        const list = Array.isArray(json && json.notices) ? json.notices : [];
+        notices.push(...list);
+        if (list.length < 50) break;
       }
-      const json = await res.json();
-      const list = Array.isArray(json && json.notices) ? json.notices : [];
-      notices.push(...list);
-      if (list.length < 50) break;
+      if (blockedNote && retryWithNextFields && fields !== FIELD_SETS[FIELD_SETS.length - 1]) {
+        logger.warn(`  TED rejected the field list, retrying with fewer fields. (${blockedNote.slice(0, 200)})`);
+        continue;
+      }
+      break;
     }
   } catch (e) {
     const error = `TED fetch failed: ${String(e.message || e).slice(0, 200)}`;
