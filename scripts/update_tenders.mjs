@@ -28,6 +28,7 @@ import { fetchUngmCandidates } from "./ungm_source.mjs";
 import { sendWechat, buildReminderMessage } from "./notify.mjs";
 import { fetchTedCandidates, pruneTedRows } from "./ted_source.mjs";
 import { collectDeadlineReminders, formatLeft } from "./reminders.mjs";
+import { expireStaleProjects } from "./expire.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DATA_PATH = path.join(__dirname, "..", "data.json");
@@ -1022,6 +1023,8 @@ function normalizeNameOnlyKey(name) {
     console.log(`Added new project #${item.id}: ${item.projectName}`);
   }
 
+  const expiredNow = expireStaleProjects(projects, new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10));
+  if (expiredNow) { console.log(`Marked ${expiredNow} project(s) as expired (deadline passed) -> grade D.`); changed = true; }
   projects.forEach(recomputeDays);
 
   if (changed) {
