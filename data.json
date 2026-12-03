@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-03T03:02:07.210Z",
+  "lastUpdated": "2026-12-03T06:22:02.035Z",
   "projects": [
     {
       "id": 1,
@@ -34,7 +34,7 @@
       "publishDate": "2026-06-05",
       "deadlineLocal": "2026-06-15 10:00 GMT",
       "deadlineBeijing": "2026-06-15 18:00",
-      "daysRemaining": -171,
+      "daysRemaining": -172,
       "grade": "D",
       "gradeLabel": {
         "zh": "D-已错过/归档",
@@ -145,7 +145,7 @@
         "en": "Tender number LITB-2024-9190307 indicates 2024, deadline 2024-05-30, long expired."
       },
       "id": 47,
-      "daysRemaining": -917
+      "daysRemaining": -918
     },
     {
       "id": 51,
@@ -181,7 +181,7 @@
       "publishDate": "2026-11-02",
       "deadlineLocal": "2026-11-24 23:30 PNG time (UTC+10)",
       "deadlineBeijing": "2026-11-24 21:30",
-      "daysRemaining": -9,
+      "daysRemaining": -10,
       "currency": "PGK；国际投标人用USD / PGK; USD for international bidders",
       "deliveryTerms": "DAP (Incoterms 2020)（附件4按FCA报价，两者冲突，需澄清）",
       "deliveryLocation": "莱城港（8个省）；莫尔兹比港Motukea（中央省）/ Lae Port (8 provinces); Port Moresby Motukea (Central)",
@@ -342,7 +342,7 @@
         "en": "Taken directly from the public OSCE procurement portal listing (not web search, not AI-rewritten). Procedure: Request for Quotation (RFQ). Eligibility (registration certificate, years of experience, local licence/ISBN, etc.) is set by the bidding documents — do not assume foreign suppliers are allowed; submissions are normally by email only."
       },
       "id": 53,
-      "daysRemaining": -17
+      "daysRemaining": -18
     },
     {
       "sample": false,
@@ -388,7 +388,7 @@
         "en": "Taken directly from the public OSCE procurement portal listing (not web search, not AI-rewritten). Procedure: Request for Quotation (RFQ). Eligibility (registration certificate, years of experience, local licence/ISBN, etc.) is set by the bidding documents — do not assume foreign suppliers are allowed; submissions are normally by email only."
       },
       "id": 54,
-      "daysRemaining": -10
+      "daysRemaining": -11
     },
     {
       "sample": false,
@@ -434,222 +434,7 @@
         "en": "Taken directly from the public OSCE procurement portal listing (not web search, not AI-rewritten). Procedure: Request for Quotation (RFQ). Eligibility (registration certificate, years of experience, local licence/ISBN, etc.) is set by the bidding documents — do not assume foreign suppliers are allowed; submissions are normally by email only."
       },
       "id": 55,
-      "daysRemaining": 0
-    },
-    {
-      "sample": false,
-      "verified": true,
-      "region": "international",
-      "discoveryDate": "2026-12-03",
-      "sourcePlatform": "TED 欧盟官方招标库 / TED (ted.europa.eu)",
-      "issuer": "СРЕДНО УЧИЛИЩЕ \"ИВАН ВАЗОВ\"",
-      "country": {
-        "zh": "BGR",
-        "en": "BGR"
-      },
-      "projectName": "Bulgaria – Textbooks – Доставка на учебници, учебни комплекти и достъп до електронно четими учебници за безвъзмезно ползване от учениците от I-ви до ХІІ-ти клас на СУ \"Иван Вазов\"- гр. Плевен за учебната 2026/2027 година по обособени позиции",
-      "projectNo": "719517-2026",
-      "projectType": {
-        "zh": "教材/出版物印刷",
-        "en": "Textbook / publication printing"
-      },
-      "summary": {
-        "zh": "СРЕДНО УЧИЛИЩЕ \"ИВАН ВАЗОВ\" 在 TED 发布的公告：Bulgaria – Textbooks – Доставка на учебници, учебни комплекти и достъп до електронно четими учебници за безвъзмезно ползване от учениците от I-ви до ХІІ-ти клас на СУ \"Иван Вазов\"- гр. Плевен за учебната 2026/2027 година по обособени позиции",
-        "en": "Notice published on TED by СРЕДНО УЧИЛИЩЕ \"ИВАН ВАЗОВ\": Bulgaria – Textbooks – Доставка на учебници, учебни комплекти и достъп до електронно четими учебници за безвъзмезно ползване от учениците от I-ви до ХІІ-ти клас на СУ \"Иван Вазов\"- гр. Плевен за учебната 2026/2027 година по обособени позиции"
-      },
-      "fundingSource": "СРЕДНО УЧИЛИЩЕ \"ИВАН ВАЗОВ\"",
-      "publishDate": "2026-10-19",
-      "sourceUrl": "https://ted.europa.eu/en/notice/-/detail/719517-2026",
-      "grade": "C",
-      "gradeLabel": {
-        "zh": "C-待核实",
-        "en": "C — Needs verification"
-      },
-      "nextAction": {
-        "zh": "打开公告页，核对是否允许欧盟以外的供应商投标（中国企业通常需要确认资格）、语言要求、交期与保函要求。",
-        "en": "Open the notice, check whether suppliers from outside the EU may bid (Chinese companies usually need to confirm eligibility), language, delivery date and guarantee requirements."
-      },
-      "status": {
-        "zh": "新发现",
-        "en": "Newly discovered"
-      },
-      "notes": {
-        "zh": "来自欧盟 TED 官方检索接口（直接抓取，未经AI改写）。欧盟成员国教育部门招标多为本国语言，且不一定向中国供应商开放，以招标文件为准。 [自动降级：未能确认具体截止日期，需人工核实是否仍然有效]",
-        "en": "Taken directly from the official TED search API (not web search, not AI-rewritten). EU education tenders are often in the national language and may not be open to Chinese suppliers; the tender documents decide. [Auto-downgraded: no confirmed deadline found, needs manual verification]"
-      },
-      "id": 58
-    },
-    {
-      "sample": false,
-      "verified": true,
-      "region": "international",
-      "discoveryDate": "2026-12-03",
-      "sourcePlatform": "TED 欧盟官方招标库 / TED (ted.europa.eu)",
-      "issuer": "Sectoral Procurement Directorate",
-      "country": {
-        "zh": "MLT",
-        "en": "MLT"
-      },
-      "projectName": "Malta – Printed books – SPD1/2026/050 – Framework Agreement for the Supply and Delivery of Mathematics Textbooks for Primary State Schools for the Scholastic Year 2026-2027",
-      "projectNo": "721116-2026",
-      "projectType": {
-        "zh": "教材/出版物印刷",
-        "en": "Textbook / publication printing"
-      },
-      "summary": {
-        "zh": "Sectoral Procurement Directorate 在 TED 发布的公告：Malta – Printed books – SPD1/2026/050 – Framework Agreement for the Supply and Delivery of Mathematics Textbooks for Primary State Schools for the Scholastic Year 2026-2027",
-        "en": "Notice published on TED by Sectoral Procurement Directorate: Malta – Printed books – SPD1/2026/050 – Framework Agreement for the Supply and Delivery of Mathematics Textbooks for Primary State Schools for the Scholastic Year 2026-2027"
-      },
-      "fundingSource": "Sectoral Procurement Directorate",
-      "publishDate": "2026-10-19",
-      "sourceUrl": "https://ted.europa.eu/en/notice/-/detail/721116-2026",
-      "grade": "C",
-      "gradeLabel": {
-        "zh": "C-待核实",
-        "en": "C — Needs verification"
-      },
-      "nextAction": {
-        "zh": "打开公告页，核对是否允许欧盟以外的供应商投标（中国企业通常需要确认资格）、语言要求、交期与保函要求。",
-        "en": "Open the notice, check whether suppliers from outside the EU may bid (Chinese companies usually need to confirm eligibility), language, delivery date and guarantee requirements."
-      },
-      "status": {
-        "zh": "新发现",
-        "en": "Newly discovered"
-      },
-      "notes": {
-        "zh": "来自欧盟 TED 官方检索接口（直接抓取，未经AI改写）。欧盟成员国教育部门招标多为本国语言，且不一定向中国供应商开放，以招标文件为准。 [自动降级：未能确认具体截止日期，需人工核实是否仍然有效]",
-        "en": "Taken directly from the official TED search API (not web search, not AI-rewritten). EU education tenders are often in the national language and may not be open to Chinese suppliers; the tender documents decide. [Auto-downgraded: no confirmed deadline found, needs manual verification]"
-      },
-      "id": 63
-    },
-    {
-      "sample": false,
-      "verified": true,
-      "region": "international",
-      "discoveryDate": "2026-12-03",
-      "sourcePlatform": "TED 欧盟官方招标库 / TED (ted.europa.eu)",
-      "issuer": "East Glendalough School",
-      "country": {
-        "zh": "IRL",
-        "en": "IRL"
-      },
-      "projectName": "Ireland – School books – CL3028DPS - Dynamic Purchasing System for the Supply of Schoolbooks incl eBooks to Community and Comprehensive, and Voluntary Secondary Schools (excluding ETB schools) within the Free Education Scheme",
-      "projectNo": "723793-2026",
-      "projectType": {
-        "zh": "教材/出版物印刷",
-        "en": "Textbook / publication printing"
-      },
-      "summary": {
-        "zh": "East Glendalough School 在 TED 发布的公告：Ireland – School books – CL3028DPS - Dynamic Purchasing System for the Supply of Schoolbooks incl eBooks to Community and Comprehensive, and Voluntary Secondary Schools (excluding ETB schools) within the Free Education Scheme",
-        "en": "Notice published on TED by East Glendalough School: Ireland – School books – CL3028DPS - Dynamic Purchasing System for the Supply of Schoolbooks incl eBooks to Community and Comprehensive, and Voluntary Secondary Schools (excluding ETB schools) within the Free Education Scheme"
-      },
-      "fundingSource": "East Glendalough School",
-      "publishDate": "2026-10-20",
-      "sourceUrl": "https://ted.europa.eu/en/notice/-/detail/723793-2026",
-      "grade": "C",
-      "gradeLabel": {
-        "zh": "C-待核实",
-        "en": "C — Needs verification"
-      },
-      "nextAction": {
-        "zh": "打开公告页，核对是否允许欧盟以外的供应商投标（中国企业通常需要确认资格）、语言要求、交期与保函要求。",
-        "en": "Open the notice, check whether suppliers from outside the EU may bid (Chinese companies usually need to confirm eligibility), language, delivery date and guarantee requirements."
-      },
-      "status": {
-        "zh": "新发现",
-        "en": "Newly discovered"
-      },
-      "notes": {
-        "zh": "来自欧盟 TED 官方检索接口（直接抓取，未经AI改写）。欧盟成员国教育部门招标多为本国语言，且不一定向中国供应商开放，以招标文件为准。 [自动降级：未能确认具体截止日期，需人工核实是否仍然有效]",
-        "en": "Taken directly from the official TED search API (not web search, not AI-rewritten). EU education tenders are often in the national language and may not be open to Chinese suppliers; the tender documents decide. [Auto-downgraded: no confirmed deadline found, needs manual verification]"
-      },
-      "id": 77
-    },
-    {
-      "sample": false,
-      "verified": true,
-      "region": "international",
-      "discoveryDate": "2026-12-03",
-      "sourcePlatform": "TED 欧盟官方招标库 / TED (ted.europa.eu)",
-      "issuer": "Waterford and Wexford Education and Training Board_110494",
-      "country": {
-        "zh": "IRL",
-        "en": "IRL"
-      },
-      "projectName": "Ireland – School books – CL3432DPS - Dynamic Purchasing System for the Supply of Schoolbooks to the Education and Training Boards (ETBs)",
-      "projectNo": "724141-2026",
-      "projectType": {
-        "zh": "教材/出版物印刷",
-        "en": "Textbook / publication printing"
-      },
-      "summary": {
-        "zh": "Waterford and Wexford Education and Training Board_110494 在 TED 发布的公告：Ireland – School books – CL3432DPS - Dynamic Purchasing System for the Supply of Schoolbooks to the Education and Training Boards (ETBs)",
-        "en": "Notice published on TED by Waterford and Wexford Education and Training Board_110494: Ireland – School books – CL3432DPS - Dynamic Purchasing System for the Supply of Schoolbooks to the Education and Training Boards (ETBs)"
-      },
-      "fundingSource": "Waterford and Wexford Education and Training Board_110494",
-      "publishDate": "2026-10-20",
-      "sourceUrl": "https://ted.europa.eu/en/notice/-/detail/724141-2026",
-      "grade": "C",
-      "gradeLabel": {
-        "zh": "C-待核实",
-        "en": "C — Needs verification"
-      },
-      "nextAction": {
-        "zh": "打开公告页，核对是否允许欧盟以外的供应商投标（中国企业通常需要确认资格）、语言要求、交期与保函要求。",
-        "en": "Open the notice, check whether suppliers from outside the EU may bid (Chinese companies usually need to confirm eligibility), language, delivery date and guarantee requirements."
-      },
-      "status": {
-        "zh": "新发现",
-        "en": "Newly discovered"
-      },
-      "notes": {
-        "zh": "来自欧盟 TED 官方检索接口（直接抓取，未经AI改写）。欧盟成员国教育部门招标多为本国语言，且不一定向中国供应商开放，以招标文件为准。 [自动降级：未能确认具体截止日期，需人工核实是否仍然有效]",
-        "en": "Taken directly from the official TED search API (not web search, not AI-rewritten). EU education tenders are often in the national language and may not be open to Chinese suppliers; the tender documents decide. [Auto-downgraded: no confirmed deadline found, needs manual verification]"
-      },
-      "id": 79
-    },
-    {
-      "sample": false,
-      "verified": true,
-      "region": "international",
-      "discoveryDate": "2026-12-03",
-      "sourcePlatform": "TED 欧盟官方招标库 / TED (ted.europa.eu)",
-      "issuer": "Centrul National pentru Curriculum si Evaluare",
-      "country": {
-        "zh": "ROU",
-        "en": "ROU"
-      },
-      "projectName": "Romania – Textbooks – Achiziția de manuale școlare pentru clasa a IX-a",
-      "projectNo": "735720-2026",
-      "projectType": {
-        "zh": "教材/出版物印刷",
-        "en": "Textbook / publication printing"
-      },
-      "summary": {
-        "zh": "Centrul National pentru Curriculum si Evaluare 在 TED 发布的公告：Romania – Textbooks – Achiziția de manuale școlare pentru clasa a IX-a",
-        "en": "Notice published on TED by Centrul National pentru Curriculum si Evaluare: Romania – Textbooks – Achiziția de manuale școlare pentru clasa a IX-a"
-      },
-      "fundingSource": "Centrul National pentru Curriculum si Evaluare",
-      "publishDate": "2026-10-23",
-      "sourceUrl": "https://ted.europa.eu/en/notice/-/detail/735720-2026",
-      "grade": "C",
-      "gradeLabel": {
-        "zh": "C-待核实",
-        "en": "C — Needs verification"
-      },
-      "nextAction": {
-        "zh": "打开公告页，核对是否允许欧盟以外的供应商投标（中国企业通常需要确认资格）、语言要求、交期与保函要求。",
-        "en": "Open the notice, check whether suppliers from outside the EU may bid (Chinese companies usually need to confirm eligibility), language, delivery date and guarantee requirements."
-      },
-      "status": {
-        "zh": "新发现",
-        "en": "Newly discovered"
-      },
-      "notes": {
-        "zh": "来自欧盟 TED 官方检索接口（直接抓取，未经AI改写）。欧盟成员国教育部门招标多为本国语言，且不一定向中国供应商开放，以招标文件为准。 [自动降级：未能确认具体截止日期，需人工核实是否仍然有效]",
-        "en": "Taken directly from the official TED search API (not web search, not AI-rewritten). EU education tenders are often in the national language and may not be open to Chinese suppliers; the tender documents decide. [Auto-downgraded: no confirmed deadline found, needs manual verification]"
-      },
-      "id": 136
+      "daysRemaining": -1
     },
     {
       "sample": false,
@@ -695,12 +480,12 @@
         "en": "Taken directly from the official TED search API (not web search, not AI-rewritten). EU education tenders are often in the national language and may not be open to Chinese suppliers; the tender documents decide."
       },
       "id": 137,
-      "daysRemaining": 4
+      "daysRemaining": 3
     }
   ],
   "searchHealth": {
     "status": "ok",
-    "checkedAt": "2026-12-03T03:02:07.210Z",
+    "checkedAt": "2026-12-03T06:22:02.035Z",
     "searches": {
       "attempted": 22,
       "failed": 0
