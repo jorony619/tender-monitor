@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-03T06:22:02.035Z",
+  "lastUpdated": "2026-12-04T01:50:20.489Z",
   "projects": [
     {
       "id": 1,
@@ -416,18 +416,18 @@
       "deadlineLocal": "3 December 2026 - 12:00",
       "deadlineBeijing": "2026-12-03 23:59",
       "sourceUrl": "https://procurement.osce.org/tenders/production-video-promotional-series-and-posters-osce",
-      "grade": "C",
+      "grade": "D",
       "gradeLabel": {
-        "zh": "C-非教材类印刷，低优先级",
-        "en": "C — Non-textbook printing, low priority"
+        "zh": "D-已错过/归档",
+        "en": "D — Missed / archived"
       },
       "nextAction": {
         "zh": "在公告页免费下载招标文件（需填公司/联系人信息），核对资格要求、交期、贸易术语与是否限当地供应商，再按公告邮箱发澄清问题。",
         "en": "Download the bidding documents from the notice page (free; company/contact form required), check eligibility, delivery date, Incoterms and any local-supplier requirement, then email the procurement address with clarification questions."
       },
       "status": {
-        "zh": "新发现",
-        "en": "Newly discovered"
+        "zh": "已过期",
+        "en": "Expired"
       },
       "notes": {
         "zh": "来自 OSCE 官方采购网站公开列表（直接抓取，未经AI改写）。采购方式：Request for Quotation (RFQ)。资格要求（注册证书、相关经验年限、当地许可/ISBN 等）以招标文件为准，不应默认允许外国供应商；通常只接受邮件提交。",
@@ -485,7 +485,7 @@
   ],
   "searchHealth": {
     "status": "ok",
-    "checkedAt": "2026-12-03T06:22:02.035Z",
+    "checkedAt": "2026-12-04T01:50:20.489Z",
     "searches": {
       "attempted": 22,
       "failed": 0
