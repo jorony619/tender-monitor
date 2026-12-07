@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-07T09:34:08.921Z",
+  "lastUpdated": "2026-12-07T16:40:10.558Z",
   "projects": [
     {
       "id": 1,
@@ -462,18 +462,18 @@
       "deadlineLocal": "2026-12-07",
       "deadlineBeijing": "2026-12-07 23:59",
       "sourceUrl": "https://ted.europa.eu/en/notice/-/detail/735834-2026",
-      "grade": "B",
+      "grade": "D",
       "gradeLabel": {
-        "zh": "B-发邮件确认",
-        "en": "B — Confirm by email"
+        "zh": "D-已错过/归档",
+        "en": "D — Missed / archived"
       },
       "nextAction": {
         "zh": "打开公告页，核对是否允许欧盟以外的供应商投标（中国企业通常需要确认资格）、语言要求、交期与保函要求。",
         "en": "Open the notice, check whether suppliers from outside the EU may bid (Chinese companies usually need to confirm eligibility), language, delivery date and guarantee requirements."
       },
       "status": {
-        "zh": "新发现",
-        "en": "Newly discovered"
+        "zh": "已过期",
+        "en": "Expired"
       },
       "notes": {
         "zh": "来自欧盟 TED 官方检索接口（直接抓取，未经AI改写）。欧盟成员国教育部门招标多为本国语言，且不一定向中国供应商开放，以招标文件为准。",
