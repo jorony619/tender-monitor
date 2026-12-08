@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-07T16:40:10.558Z",
+  "lastUpdated": "2026-12-08T05:32:17.365Z",
   "projects": [
     {
       "id": 1,
@@ -34,7 +34,7 @@
       "publishDate": "2026-06-05",
       "deadlineLocal": "2026-06-15 10:00 GMT",
       "deadlineBeijing": "2026-06-15 18:00",
-      "daysRemaining": -176,
+      "daysRemaining": -177,
       "grade": "D",
       "gradeLabel": {
         "zh": "D-已错过/归档",
@@ -145,7 +145,7 @@
         "en": "Tender number LITB-2024-9190307 indicates 2024, deadline 2024-05-30, long expired."
       },
       "id": 47,
-      "daysRemaining": -922
+      "daysRemaining": -923
     },
     {
       "id": 51,
@@ -181,7 +181,7 @@
       "publishDate": "2026-11-02",
       "deadlineLocal": "2026-11-24 23:30 PNG time (UTC+10)",
       "deadlineBeijing": "2026-11-24 21:30",
-      "daysRemaining": -14,
+      "daysRemaining": -15,
       "currency": "PGK；国际投标人用USD / PGK; USD for international bidders",
       "deliveryTerms": "DAP (Incoterms 2020)（附件4按FCA报价，两者冲突，需澄清）",
       "deliveryLocation": "莱城港（8个省）；莫尔兹比港Motukea（中央省）/ Lae Port (8 provinces); Port Moresby Motukea (Central)",
@@ -342,7 +342,7 @@
         "en": "Taken directly from the public OSCE procurement portal listing (not web search, not AI-rewritten). Procedure: Request for Quotation (RFQ). Eligibility (registration certificate, years of experience, local licence/ISBN, etc.) is set by the bidding documents — do not assume foreign suppliers are allowed; submissions are normally by email only."
       },
       "id": 53,
-      "daysRemaining": -22
+      "daysRemaining": -23
     },
     {
       "sample": false,
@@ -388,7 +388,7 @@
         "en": "Taken directly from the public OSCE procurement portal listing (not web search, not AI-rewritten). Procedure: Request for Quotation (RFQ). Eligibility (registration certificate, years of experience, local licence/ISBN, etc.) is set by the bidding documents — do not assume foreign suppliers are allowed; submissions are normally by email only."
       },
       "id": 54,
-      "daysRemaining": -15
+      "daysRemaining": -16
     },
     {
       "sample": false,
@@ -434,53 +434,7 @@
         "en": "Taken directly from the public OSCE procurement portal listing (not web search, not AI-rewritten). Procedure: Request for Quotation (RFQ). Eligibility (registration certificate, years of experience, local licence/ISBN, etc.) is set by the bidding documents — do not assume foreign suppliers are allowed; submissions are normally by email only."
       },
       "id": 55,
-      "daysRemaining": -5
-    },
-    {
-      "sample": false,
-      "verified": true,
-      "region": "international",
-      "discoveryDate": "2026-12-03",
-      "sourcePlatform": "TED 欧盟官方招标库 / TED (ted.europa.eu)",
-      "issuer": "Coöperatie Samen Innoveren/Inkopen/Ict voor Onderwijs Nederland UA",
-      "country": {
-        "zh": "NLD",
-        "en": "NLD"
-      },
-      "projectName": "Netherlands – School books – Europese openbare aanbestedingsprocedure voor de levering van leermiddelen voor primair onderwijs SIVON 2026",
-      "projectNo": "735834-2026",
-      "projectType": {
-        "zh": "教材/出版物印刷",
-        "en": "Textbook / publication printing"
-      },
-      "summary": {
-        "zh": "Coöperatie Samen Innoveren/Inkopen/Ict voor Onderwijs Nederland UA 在 TED 发布的公告：Netherlands – School books – Europese openbare aanbestedingsprocedure voor de levering van leermiddelen voor primair onderwijs SIVON 2026",
-        "en": "Notice published on TED by Coöperatie Samen Innoveren/Inkopen/Ict voor Onderwijs Nederland UA: Netherlands – School books – Europese openbare aanbestedingsprocedure voor de levering van leermiddelen voor primair onderwijs SIVON 2026"
-      },
-      "fundingSource": "Coöperatie Samen Innoveren/Inkopen/Ict voor Onderwijs Nederland UA",
-      "publishDate": "2026-10-23",
-      "deadlineLocal": "2026-12-07",
-      "deadlineBeijing": "2026-12-07 23:59",
-      "sourceUrl": "https://ted.europa.eu/en/notice/-/detail/735834-2026",
-      "grade": "D",
-      "gradeLabel": {
-        "zh": "D-已错过/归档",
-        "en": "D — Missed / archived"
-      },
-      "nextAction": {
-        "zh": "打开公告页，核对是否允许欧盟以外的供应商投标（中国企业通常需要确认资格）、语言要求、交期与保函要求。",
-        "en": "Open the notice, check whether suppliers from outside the EU may bid (Chinese companies usually need to confirm eligibility), language, delivery date and guarantee requirements."
-      },
-      "status": {
-        "zh": "已过期",
-        "en": "Expired"
-      },
-      "notes": {
-        "zh": "来自欧盟 TED 官方检索接口（直接抓取，未经AI改写）。欧盟成员国教育部门招标多为本国语言，且不一定向中国供应商开放，以招标文件为准。",
-        "en": "Taken directly from the official TED search API (not web search, not AI-rewritten). EU education tenders are often in the national language and may not be open to Chinese suppliers; the tender documents decide."
-      },
-      "id": 137,
-      "daysRemaining": -1
+      "daysRemaining": -6
     },
     {
       "sample": false,
