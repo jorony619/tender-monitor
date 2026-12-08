@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-08T05:32:17.365Z",
+  "lastUpdated": "2026-12-08T11:42:53.949Z",
   "projects": [
     {
       "id": 1,
@@ -489,13 +489,13 @@
     }
   ],
   "searchHealth": {
-    "status": "degraded",
-    "checkedAt": "2026-12-07T09:34:08.921Z",
+    "status": "down",
+    "checkedAt": "2026-12-08T11:42:53.949Z",
     "searches": {
       "attempted": 22,
-      "failed": 13
+      "failed": 22
     },
-    "modelError": null,
+    "modelError": "Bocha Model API error: 403 {\"error\":{\"message\":\"You do not have enough money\",\"type\":\"permission_error\"}}",
     "message": {
       "zh": "博查搜索服务调用失败（余额不足或权限问题），本次只更新了世界银行官方数据，其他平台未检索，下方“无新项目”不代表真的没有。请检查博查账户余额。",
       "en": "Bocha search service calls failed (insufficient balance or permission). Only the World Bank official dataset was refreshed this run; other platforms were NOT searched, so “no new projects” may be wrong. Please check the Bocha account balance."
