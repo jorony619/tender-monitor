@@ -77,6 +77,7 @@ const SEARCH_FRESHNESS = process.env.SEARCH_FRESHNESS || "oneMonth";
 // or mis-date the underlying notice. Even when the underlying fact is real, these
 // are not primary sources and should not be treated as verified.
 const BLOCKED_DOMAINS = [
+  "tavily.com",
   "book118.com", "max.book118.com", "docin.com", "wenku.baidu.com",
   "doc88.com", "doc.mbalib.com", "docs.qq.com", "coggle.it",
   "renrendoc.com", "zhuanlan.zhihu.com", "jz.docin.com", "taodocs.com",

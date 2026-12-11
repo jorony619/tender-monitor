@@ -101,14 +101,15 @@ export async function chatWith(provider, prompt, { fetchWithTimeout, env = proce
   const key = env[MODEL_KEY_ENV[provider]];
   if (!key) throw new Error(`Model API error: 401 missing ${MODEL_KEY_ENV[provider]}`);
   let lastErr = "";
-  for (let attempt = 1; attempt <= 3; attempt++) {
+  const MAX = 5; // 智谱免费模型高峰期常报 429/1305（访问量过大），多等一会再试
+  for (let attempt = 1; attempt <= MAX; attempt++) {
     const r = await postJson(fetchWithTimeout, cfg.url, { Authorization: `Bearer ${key}` },
       { model: env.MODEL_NAME || cfg.model, messages: [{ role: "user", content: prompt }], stream: false, ...cfg.extra }, 180000);
     if (r.ok) return r.json?.choices?.[0]?.message?.content || "";
     lastErr = r.error;
     const retryable = r.status === 0 || r.status === 429 || r.status >= 500;
-    if (!retryable || attempt === 3) break;
-    await new Promise(res => setTimeout(res, 5000 * attempt));
+    if (!retryable || attempt === MAX) break;
+    await new Promise(res => setTimeout(res, (env.CHAT_RETRY_BASE_MS ? Number(env.CHAT_RETRY_BASE_MS) : 15000) * attempt));
   }
   throw new Error(`${PROVIDER_LABEL[provider]} Model API error: ${lastErr}`);
 }

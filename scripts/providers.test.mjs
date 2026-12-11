@@ -46,5 +46,5 @@ test("chatWith returns content", async () => {
 });
 
 test("chatWith throws after failures", async () => {
-  await assert.rejects(chatWith("deepseek", "hi", { fetchWithTimeout: mk(401, { error: "bad" }), env: { DEEPSEEK_API_KEY: "k" } }), /DeepSeek Model API error: 401/);
+  await assert.rejects(chatWith("deepseek", "hi", { fetchWithTimeout: mk(401, { error: "bad" }), env: { DEEPSEEK_API_KEY: "k", CHAT_RETRY_BASE_MS: "1" } }), /DeepSeek Model API error: 401/);
 });
