@@ -90,7 +90,26 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .
-      - uses: actions/deploy-pages@v4
+      # GitHub's Pages API sometimes fails to see the artifact we just uploaded
+      # ("Fetching artifact metadata failed"). It is transient, so retry twice before failing.
+      - name: Deploy to GitHub Pages
+        id: deploy1
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      - name: Wait before retry 1
+        if: ${{ steps.deploy1.outcome == 'failure' }}
+        run: sleep 60
+      - name: Deploy to GitHub Pages (retry 1)
+        id: deploy2
+        if: ${{ steps.deploy1.outcome == 'failure' }}
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      - name: Wait before retry 2
+        if: ${{ steps.deploy1.outcome == 'failure' && steps.deploy2.outcome == 'failure' }}
+        run: sleep 120
+      - name: Deploy to GitHub Pages (retry 2)
+        if: ${{ steps.deploy1.outcome == 'failure' && steps.deploy2.outcome == 'failure' }}
+        uses: actions/deploy-pages@v4
 
   # Turns the run red (and triggers GitHub's failure email) when the search
   # services were down this run, even though data.json was still published.
