@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-10T15:08:38.381Z",
+  "lastUpdated": "2026-12-11T02:49:21.950Z",
   "projects": [
     {
       "id": 1,
@@ -486,11 +486,61 @@
       },
       "id": 138,
       "amountUnverified": true
+    },
+    {
+      "sample": false,
+      "verified": true,
+      "region": "international",
+      "discoveryDate": "2026-12-11",
+      "sourcePlatform": "TED 欧盟官方招标库 / TED (ted.europa.eu)",
+      "issuer": "Région Ile de France",
+      "country": {
+        "zh": "FRA",
+        "en": "FRA"
+      },
+      "projectName": "France – Textbooks – Acquisition de Ressources numériques, de Manuels scolaires numériques et papier, et d'un Métaplayer agrégateur et distributeur de ressources pour la Région Île-de-France",
+      "projectNo": "771634-2026",
+      "projectType": {
+        "zh": "教材/出版物印刷",
+        "en": "Textbook / publication printing"
+      },
+      "summary": {
+        "zh": "Région Ile de France 在 TED 发布的公告：France – Textbooks – Acquisition de Ressources numériques, de Manuels scolaires numériques et papier, et d'un Métaplayer agrégateur et distributeur de ressources pour la Région Île-de-France",
+        "en": "Notice published on TED by Région Ile de France: France – Textbooks – Acquisition de Ressources numériques, de Manuels scolaires numériques et papier, et d'un Métaplayer agrégateur et distributeur de ressources pour la Région Île-de-France"
+      },
+      "fundingSource": "Région Ile de France",
+      "publishDate": "2026-11-06",
+      "deadlineLocal": "2026-12-11",
+      "deadlineBeijing": "2026-12-11 23:59",
+      "sourceUrl": "https://ted.europa.eu/en/notice/-/detail/771634-2026",
+      "grade": "B",
+      "gradeLabel": {
+        "zh": "B-发邮件确认",
+        "en": "B — Confirm by email"
+      },
+      "nextAction": {
+        "zh": "打开公告页，核对是否允许欧盟以外的供应商投标（中国企业通常需要确认资格）、语言要求、交期与保函要求。",
+        "en": "Open the notice, check whether suppliers from outside the EU may bid (Chinese companies usually need to confirm eligibility), language, delivery date and guarantee requirements."
+      },
+      "status": {
+        "zh": "新发现",
+        "en": "Newly discovered"
+      },
+      "notes": {
+        "zh": "来自欧盟 TED 官方检索接口（直接抓取，未经AI改写）。欧盟成员国教育部门招标多为本国语言，且不一定向中国供应商开放，以招标文件为准。",
+        "en": "Taken directly from the official TED search API (not web search, not AI-rewritten). EU education tenders are often in the national language and may not be open to Chinese suppliers; the tender documents decide."
+      },
+      "id": 139,
+      "daysRemaining": 0,
+      "reminded": {
+        "d1": true,
+        "d3": true
+      }
     }
   ],
   "searchHealth": {
     "status": "down",
-    "checkedAt": "2026-12-10T15:08:38.381Z",
+    "checkedAt": "2026-12-11T02:49:21.950Z",
     "searches": {
       "attempted": 22,
       "failed": 22
