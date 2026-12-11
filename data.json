@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-11T06:31:16.319Z",
+  "lastUpdated": "2026-12-11T06:40:56.585Z",
   "projects": [
     {
       "id": 1,
@@ -536,19 +536,146 @@
         "d1": true,
         "d3": true
       }
+    },
+    {
+      "sample": false,
+      "verified": true,
+      "region": "international",
+      "discoveryDate": "2026-12-11",
+      "sourcePlatform": "Sierra Leone Tenders",
+      "issuer": "UNICEF",
+      "country": {
+        "zh": "塞拉利昂",
+        "en": "Sierra Leone"
+      },
+      "projectName": "Printing of Numeracy Student Workbooks Tender, ID 153361331",
+      "projectNo": "153361331",
+      "projectType": {
+        "zh": "印刷服务",
+        "en": "Printing Services"
+      },
+      "summary": {
+        "zh": "UNICEF塞拉利昂算术练习册印刷招标，截止日期21 Dec 2026。",
+        "en": "UNICEF Sierra Leone tender for printing Numeracy Student Workbooks, deadline 21 Dec 2026."
+      },
+      "quantity": {
+        "zh": "未明确",
+        "en": "Not specified"
+      },
+      "specs": {
+        "zh": "未明确",
+        "en": "Not specified"
+      },
+      "fundingSource": "UNICEF",
+      "publishDate": "2026-12-11",
+      "deadlineLocal": "2026-12-21",
+      "deadlineBeijing": "2026-12-21 14:00",
+      "currency": "USD",
+      "intlSuppliersAllowed": {
+        "zh": "允许国际供应商",
+        "en": "International suppliers allowed"
+      },
+      "locallyRestricted": {
+        "zh": "未明确",
+        "en": "Not specified"
+      },
+      "sourceUrl": "https://www.sierraleonetenders.com/tender/printing-numeracy-student-workbooks-and-teachers-guides-9241bb3.php",
+      "keyContact": "UNICEF",
+      "budgetAmountCNY": null,
+      "grade": "A",
+      "gradeLabel": {
+        "zh": "高优先级，国际供应商允许，截止日期紧迫。",
+        "en": "High priority, international suppliers allowed, deadline is imminent."
+      },
+      "nextAction": {
+        "zh": "立即下载标书，确认截止时间（本地21 Dec 2026），准备投标。",
+        "en": "Immediately download tender, confirm deadline (local 21 Dec 2026), and prepare bid."
+      },
+      "status": {
+        "zh": "开放中",
+        "en": "Open"
+      },
+      "notes": {
+        "zh": "截止日期为21 Dec 2026，需在21日14:00前提交，为Grade A机会。",
+        "en": "Deadline is 21 Dec 2026, need to submit by 14:00 local time, Grade A opportunity."
+      },
+      "id": 140,
+      "daysRemaining": 9
+    },
+    {
+      "sample": false,
+      "verified": true,
+      "region": "domestic",
+      "discoveryDate": "2026-12-11",
+      "sourcePlatform": "天津市公共资源交易平台",
+      "issuer": "天津市卫生健康促进中心",
+      "country": {
+        "zh": "中国",
+        "en": "China"
+      },
+      "projectName": "天津市卫生健康促进中心各类印刷服务项目 (项目编号:TGPC-2026-D-1292)竞争性磋商公告",
+      "projectNo": "TGPC-2026-D-1292",
+      "projectType": {
+        "zh": "印刷服务",
+        "en": "Printing Services"
+      },
+      "summary": {
+        "zh": "面向中小企业的各类印刷服务竞争性磋商，包含教材/教辅及办公印刷。",
+        "en": "Competitive consultation for various printing services for SMEs, including textbooks/workbooks and office printing."
+      },
+      "quantity": {
+        "zh": "未明确",
+        "en": "Not specified"
+      },
+      "specs": {
+        "zh": "未明确",
+        "en": "Not specified"
+      },
+      "fundingSource": null,
+      "publishDate": "2026-11-20",
+      "deadlineLocal": "2026-12-04 08:30",
+      "deadlineBeijing": "2026-12-04 08:30",
+      "currency": "CNY",
+      "intlSuppliersAllowed": {
+        "zh": "仅限国内供应商",
+        "en": "Domestic suppliers only"
+      },
+      "locallyRestricted": {
+        "zh": "专门面向中小企业",
+        "en": "SME-focused"
+      },
+      "sourceUrl": "https://ggzy.zwfwb.tj.gov.cn/p54/1796992.html",
+      "keyContact": "天津市卫生健康促进中心",
+      "budgetAmountCNY": 1292000,
+      "grade": "D",
+      "gradeLabel": {
+        "zh": "D-已错过/归档",
+        "en": "D — Missed / archived"
+      },
+      "nextAction": {
+        "zh": "联系采购人确认是否包含教材/教辅印刷，核实中小企业资格。",
+        "en": "Contact buyer to confirm inclusion of textbooks/workbooks, verify SME eligibility."
+      },
+      "status": {
+        "zh": "已过期",
+        "en": "Expired"
+      },
+      "notes": {
+        "zh": "项目包含“各类印刷服务”，需核实是否覆盖教材/教辅；截止日期为12月04日，可能已过期，需确认。",
+        "en": "Project includes 'various printing services', confirm if it covers textbooks/workbooks; deadline was 04 Dec, may be expired, verify."
+      },
+      "id": 141,
+      "daysRemaining": -8
     }
   ],
   "searchHealth": {
-    "status": "degraded",
-    "checkedAt": "2026-12-11T06:31:16.319Z",
+    "status": "ok",
+    "checkedAt": "2026-12-11T06:40:56.585Z",
     "searches": {
       "attempted": 22,
       "failed": 0
     },
-    "modelError": "智谱 Model API error: 429 {\"error\":{\"code\":\"1305\",\"message\":\"该模型当前访问量过大，请您稍后再试\"}}",
-    "message": {
-      "zh": "部分或全部联网搜索失败，本次数据可能不完整，下方“无新项目”不代表真的没有。请查看 Actions 运行日志。",
-      "en": "Some or all web searches failed this run; data may be incomplete, so “no new projects” may be wrong. Check the Actions run log."
-    }
+    "modelError": null,
+    "message": null
   }
 }
