@@ -13,6 +13,10 @@ on:
         description: "Only send a test WeChat message (skips the tender search)"
         type: boolean
         default: false
+      compare_search:
+        description: "Only compare the search providers that have a key (report in the run Summary; changes no data)"
+        type: boolean
+        default: false
 
 # Never let two runs push data.json at the same time.
 concurrency:
@@ -48,10 +52,28 @@ jobs:
           WECOM_WEBHOOK: ${{ secrets.WECOM_WEBHOOK }}
         run: node scripts/notify_test.mjs
 
-      - name: Run tender search & update data.json
-        if: ${{ github.event.inputs.test_notify != 'true' }}
+      - name: Compare search providers (only when compare_search is ticked)
+        if: ${{ github.event.inputs.compare_search == 'true' }}
         env:
           BOCHA_API_KEY: ${{ secrets.BOCHA_API_KEY }}
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+          SERPER_API_KEY: ${{ secrets.SERPER_API_KEY }}
+          ZHIPU_API_KEY: ${{ secrets.ZHIPU_API_KEY }}
+        run: node scripts/compare_search.mjs
+
+      - name: Run tender search & update data.json
+        if: ${{ github.event.inputs.test_notify != 'true' && github.event.inputs.compare_search != 'true' }}
+        env:
+          BOCHA_API_KEY: ${{ secrets.BOCHA_API_KEY }}
+          # Which services do the web search / AI extraction. Set as repository *Variables*
+          # (Settings → Secrets and variables → Actions → Variables); empty = bocha.
+          SEARCH_PROVIDER: ${{ vars.SEARCH_PROVIDER }}
+          MODEL_PROVIDER: ${{ vars.MODEL_PROVIDER }}
+          MODEL_NAME: ${{ vars.MODEL_NAME }}
+          TAVILY_API_KEY: ${{ secrets.TAVILY_API_KEY }}
+          SERPER_API_KEY: ${{ secrets.SERPER_API_KEY }}
+          ZHIPU_API_KEY: ${{ secrets.ZHIPU_API_KEY }}
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
           # WeChat notice — set ONE of these as a repository secret (all optional)
           SERVERCHAN_KEY: ${{ secrets.SERVERCHAN_KEY }}
           PUSHPLUS_TOKEN: ${{ secrets.PUSHPLUS_TOKEN }}
@@ -60,7 +82,7 @@ jobs:
 
       - name: Commit changes if any
         id: commit
-        if: ${{ github.event.inputs.test_notify != 'true' }}
+        if: ${{ github.event.inputs.test_notify != 'true' && github.event.inputs.compare_search != 'true' }}
         run: |
           git config user.name "tender-watch-bot"
           git config user.email "actions@users.noreply.github.com"
@@ -80,7 +102,7 @@ jobs:
 
   deploy-pages:
     needs: refresh-data
-    if: ${{ needs.refresh-data.outputs.skip_deploy != 'true' }}
+    if: ${{ needs.refresh-data.outputs.skip_deploy != 'true' && github.event.inputs.compare_search != 'true' && github.event.inputs.test_notify != 'true' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -123,4 +145,4 @@ jobs:
           ref: main
       - name: Fail if search services were down
         run: |
-          node -e "const d=require('./data.json'); const h=d.searchHealth||{}; console.log('searchHealth:', JSON.stringify(h)); if(h.status==='down'){ console.error('::error::Bocha search/model services failed this run (likely out of balance). Recharge and re-run.'); process.exit(1); }"
+          node -e "const d=require('./data.json'); const h=d.searchHealth||{}; console.log('searchHealth:', JSON.stringify(h)); if(h.status==='down'){ console.error('::error::Search/model services failed this run (likely out of balance or quota). Check the account and re-run.'); process.exit(1); }"

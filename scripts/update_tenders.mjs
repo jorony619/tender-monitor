@@ -29,6 +29,8 @@ import { sendWechat, buildReminderMessage } from "./notify.mjs";
 import { fetchTedCandidates, pruneTedRows } from "./ted_source.mjs";
 import { collectDeadlineReminders, formatLeft } from "./reminders.mjs";
 import { expireStaleProjects } from "./expire.mjs";
+import { SEARCH_QUERIES } from "./queries.mjs";
+import { searchWith, chatWith, SEARCH_KEY_ENV, MODEL_KEY_ENV, PROVIDER_LABEL } from "./providers.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DATA_PATH = path.join(__dirname, "..", "data.json");
@@ -38,10 +40,21 @@ const DATA_PATH = path.join(__dirname, "..", "data.json");
 // writes data.json when something actually changed.
 const DIRECT_ONLY = /^(1|true)$/i.test(process.env.DIRECT_ONLY || "");
 const BOCHA_API_KEY = process.env.BOCHA_API_KEY;
-if (!BOCHA_API_KEY && !DIRECT_ONLY) {
-  console.error("Missing BOCHA_API_KEY environment variable.");
+// Which services do the web search and the AI extraction. Default stays Bocha; set the
+// GitHub *Variables* SEARCH_PROVIDER / MODEL_PROVIDER to switch (see providers.mjs).
+const SEARCH_PROVIDER = String(process.env.SEARCH_PROVIDER || "bocha").toLowerCase();
+const MODEL_PROVIDER = String(process.env.MODEL_PROVIDER || "bocha").toLowerCase();
+if (!SEARCH_KEY_ENV[SEARCH_PROVIDER] || !MODEL_KEY_ENV[MODEL_PROVIDER]) {
+  console.error(`Unknown SEARCH_PROVIDER "${SEARCH_PROVIDER}" or MODEL_PROVIDER "${MODEL_PROVIDER}".`);
   process.exit(1);
 }
+if (!DIRECT_ONLY) {
+  for (const k of new Set([SEARCH_KEY_ENV[SEARCH_PROVIDER], MODEL_KEY_ENV[MODEL_PROVIDER]])) {
+    if (!process.env[k]) { console.error(`Missing ${k} environment variable (needed by SEARCH_PROVIDER=${SEARCH_PROVIDER}, MODEL_PROVIDER=${MODEL_PROVIDER}).`); process.exit(1); }
+  }
+}
+const searchLabel = PROVIDER_LABEL[SEARCH_PROVIDER];
+const modelLabel = PROVIDER_LABEL[MODEL_PROVIDER];
 
 const MODEL = process.env.BOCHA_MODEL || "deepseek-v4-flash";
 const BOCHA_SEARCH_BASE_URL = "https://api.bochaai.com/v1";
@@ -53,41 +66,6 @@ const BOCHA_MODEL_BASE_URL = "https://api.bocha.cn/v1"; // Model API 走这个�
 // var (oneDay | oneWeek | oneMonth | oneYear | noLimit) if needed.
 const SEARCH_FRESHNESS = process.env.SEARCH_FRESHNESS || "oneMonth";
 
-const INTL_QUERIES = [
-  "UNGM tender printing textbooks workbooks",
-  "UNICEF supply printing workbooks teacher guide tender",
-  "World Bank procurement notice printing textbooks",
-  "ADB invitation for bids printing textbooks learning materials",
-  "UNESCO UNHCR UNRWA printing textbooks tender",
-  "GPE ECW education printing materials tender",
-  "dgMarket Devex printing textbooks tender",
-  "TED europa printing textbooks tender",
-  "site:bidsinfo.com printing textbooks tender"
-];
-
-// National ministries of education / national e-procurement portals, in the
-// languages those portals publish in. Search engines cover these thinly, so this
-// is a broad net, not a guarantee of full coverage.
-const MINISTRY_QUERIES = [
-  "Ministry of Education invitation to bid printing and delivery of textbooks 2026",
-  "Ministry of Education tender printing teachers guides learners books Africa",
-  "Ministry of Education tender printing textbooks Asia Pacific Caribbean",
-  "appel d'offres Ministère de l'Éducation impression manuels scolaires 2026",
-  "licitación Ministerio de Educación impresión libros de texto 2026",
-  "licitação Ministério da Educação impressão livros didáticos 2026",
-  "مناقصة وزارة التربية والتعليم طباعة الكتب المدرسية 2026",
-  "тендер Министерство образования печать учебников 2026",
-  "lelang Kementerian Pendidikan pencetakan buku teks 2026",
-  "e-procurement textbooks printing tender site:go.ke OR site:gov.zm OR site:gov.ng OR site:go.tz OR site:gov.gh OR site:go.ug"
-];
-
-const DOMESTIC_QUERIES = [
-  "教材印刷 公开招标 招标公告 预算金额 万元 site:gov.cn",
-  "教辅资料印刷服务 招标公告 预算金额 万元 site:gov.cn",
-  "学校 教材 教辅 印刷 采购公告 预算金额 万元 site:gov.cn"
-];
-
-const SEARCH_QUERIES = [...INTL_QUERIES, ...MINISTRY_QUERIES, ...DOMESTIC_QUERIES];
 
 // Generic document-sharing / content-farm sites that frequently host unrelated,
 // re-uploaded PDFs (procurement guides, textbooks, etc.) with no connection to a
@@ -445,10 +423,10 @@ async function fetchWithTimeout(url, options, timeoutMs = 25000) {
 // data.json (shown as a banner on the dashboard + a red workflow run).
 const searchStats = { attempted: 0, failed: 0, authFailed: 0, firstError: null };
 let modelError = null;
-const AUTH_OR_QUOTA = /enough money|quota|permission|insufficient|unauthori[sz]ed|forbidden/i;
+const AUTH_OR_QUOTA = /enough money|quota|permission|insufficient|unauthori[sz]ed|forbidden|usage limit|limit exceeded|credits|余额|欠费|额度|missing [A-Z_]+_KEY/i;
 function noteSearchFailure(detail, status) {
   searchStats.failed++;
-  if (status === 401 || status === 402 || status === 403 || AUTH_OR_QUOTA.test(String(detail))) searchStats.authFailed++;
+  if (status === 401 || status === 402 || status === 403 || status === 432 || status === 433 || AUTH_OR_QUOTA.test(String(detail))) searchStats.authFailed++;
   if (!searchStats.firstError) searchStats.firstError = String(detail).slice(0, 300);
 }
 
@@ -534,6 +512,25 @@ async function bochaChat(prompt, attempt = 1) {
   }
   const data = await res.json();
   return data.choices?.[0]?.message?.content || "";
+}
+
+/** Web search through the selected provider; failures are counted in searchStats like Bocha's. */
+async function webSearch(query) {
+  if (SEARCH_PROVIDER === "bocha") return bochaWebSearch(query);
+  searchStats.attempted++;
+  const r = await searchWith(SEARCH_PROVIDER, query, { fetchWithTimeout, freshness: SEARCH_FRESHNESS });
+  if (r.error) {
+    console.warn(`${searchLabel} search failed for "${query}": ${r.error}`);
+    noteSearchFailure(r.error, r.status);
+    return [];
+  }
+  return r.hits;
+}
+
+/** AI extraction through the selected model provider. */
+async function modelChat(prompt) {
+  if (MODEL_PROVIDER === "bocha") return bochaChat(prompt);
+  return chatWith(MODEL_PROVIDER, prompt, { fetchWithTimeout });
 }
 
 function buildPrompt(existingProjects, searchHits) {
@@ -626,7 +623,7 @@ async function main() {
   const BATCH_SIZE = 4;
   for (let i = 0; i < queriesToRun.length; i += BATCH_SIZE) {
     const batch = queriesToRun.slice(i, i + BATCH_SIZE);
-    const batchResults = await Promise.all(batch.map(q => bochaWebSearch(q)));
+    const batchResults = await Promise.all(batch.map(q => webSearch(q)));
     batchResults.forEach((hits, j) => {
       console.log(`  "${batch[j]}" -> ${hits.length} results`);
       searchHits = searchHits.concat(hits);
@@ -693,17 +690,17 @@ async function main() {
   // "No changes found" run can be told apart from "nothing relevant was searched".
   console.log(`Search results sent to the model (${trimmedHits.length}):`);
   trimmedHits.forEach((h, i) => console.log(`  [${i + 1}] ${String(h.title || "").slice(0, 70)} | ${String(h.link || "").slice(0, 90)}`));
-  if (!DIRECT_ONLY) console.log("Calling Bocha Model API (DeepSeek V4) to extract...");
+  if (!DIRECT_ONLY) console.log(`Calling ${modelLabel} model (${MODEL_PROVIDER}) to extract...`);
   let raw2 = "";
   try {
-    raw2 = DIRECT_ONLY ? "" : await bochaChat(buildPrompt(projects, trimmedHits));
+    raw2 = DIRECT_ONLY ? "" : await modelChat(buildPrompt(projects, trimmedHits));
   } catch (e) {
     // Don't let an inference-step failure take down the whole run: the
     // World Bank official-dataset candidates below don't depend on this
     // call at all, and we still want them merged + written to data.json
     // even if Bocha's Model API is having a bad day.
     modelError = String(e.message || e);
-    console.warn(`Bocha Model API extraction failed, continuing without web-search-derived updates: ${e.message}`);
+    console.warn(`${modelLabel} model extraction failed, continuing without web-search-derived updates: ${e.message}`);
   }
   const cleaned = raw2.replace(/^```json\s*/i, "").replace(/```$/, "").trim();
   const jsonMatch = cleaned.match(/\{[\s\S]*\}/);
@@ -1100,10 +1097,10 @@ function normalizeNameOnlyKey(name) {
       en: osceNote.en.trim()
     } : {
       zh: quotaLikely
-        ? "博查搜索服务调用失败（余额不足或权限问题），本次只更新了世界银行官方数据，其他平台未检索，下方“无新项目”不代表真的没有。请检查博查账户余额。"
+        ? `${searchLabel}搜索/模型服务调用失败（余额不足、额度用完或密钥问题），本次只更新了官方直连数据源（世行、OSCE、TED 等），网页搜索这一路未检索，下方“无新项目”不代表真的没有。请检查${searchLabel}账户。`
         : "部分或全部联网搜索失败，本次数据可能不完整，下方“无新项目”不代表真的没有。请查看 Actions 运行日志。",
       en: quotaLikely
-        ? "Bocha search service calls failed (insufficient balance or permission). Only the World Bank official dataset was refreshed this run; other platforms were NOT searched, so “no new projects” may be wrong. Please check the Bocha account balance."
+        ? `${searchLabel} search/model calls failed (insufficient balance, quota used up, or key problem). Only the official direct sources (World Bank, OSCE, TED...) were refreshed this run; the web-search channel was NOT searched, so “no new projects” may be wrong. Please check the ${searchLabel} account.`
         : "Some or all web searches failed this run; data may be incomplete, so “no new projects” may be wrong. Check the Actions run log."
     }
   };
