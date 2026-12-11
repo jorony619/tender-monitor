@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-11T06:40:56.585Z",
+  "lastUpdated": "2026-12-11T16:12:18.839Z",
   "projects": [
     {
       "id": 1,
@@ -278,22 +278,22 @@
       },
       "sourceUrl": "https://csup.csu.edu.cn/info/1026/8254.htm",
       "budgetAmountCNY": null,
-      "grade": "C",
+      "grade": "D",
       "gradeLabel": {
-        "zh": "开放，优先级低/需核实",
-        "en": "Open, low priority / needs verification"
+        "zh": "D-已错过/归档",
+        "en": "D — Missed / archived"
       },
       "nextAction": {
         "zh": "核实截止日期及投标资格要求，评估图书印制服务包是否适合投标",
         "en": "Verify deadline and eligibility; assess whether the book printing service lot fits"
       },
       "status": {
-        "zh": "开放中，截止日期未确认，需核实",
-        "en": "Open, deadline not confirmed — needs verification"
+        "zh": "已过期",
+        "en": "Expired"
       },
       "notes": {
-        "zh": "结果内容未披露截止日期与预算金额，需登录来源页面核实。 公告未写明预算/金额，需核实是否达到50万元门槛。",
-        "en": "Search snippet does not show deadline or budget; verify on the source page. No budget/amount stated in the notice; verify it meets the RMB 500,000 threshold."
+        "zh": "公告显示截止日期为2026年12月04日，已过有效期。",
+        "en": "Notice shows deadline 2026-12-04, expired."
       },
       "id": 52,
       "amountUnverified": true
@@ -513,18 +513,18 @@
       "deadlineLocal": "2026-12-11",
       "deadlineBeijing": "2026-12-11 23:59",
       "sourceUrl": "https://ted.europa.eu/en/notice/-/detail/771634-2026",
-      "grade": "B",
+      "grade": "D",
       "gradeLabel": {
-        "zh": "B-发邮件确认",
-        "en": "B — Confirm by email"
+        "zh": "D-已错过/归档",
+        "en": "D — Missed / archived"
       },
       "nextAction": {
         "zh": "打开公告页，核对是否允许欧盟以外的供应商投标（中国企业通常需要确认资格）、语言要求、交期与保函要求。",
         "en": "Open the notice, check whether suppliers from outside the EU may bid (Chinese companies usually need to confirm eligibility), language, delivery date and guarantee requirements."
       },
       "status": {
-        "zh": "新发现",
-        "en": "Newly discovered"
+        "zh": "已过期",
+        "en": "Expired"
       },
       "notes": {
         "zh": "来自欧盟 TED 官方检索接口（直接抓取，未经AI改写）。欧盟成员国教育部门招标多为本国语言，且不一定向中国供应商开放，以招标文件为准。",
@@ -582,22 +582,22 @@
       "sourceUrl": "https://www.sierraleonetenders.com/tender/printing-numeracy-student-workbooks-and-teachers-guides-9241bb3.php",
       "keyContact": "UNICEF",
       "budgetAmountCNY": null,
-      "grade": "A",
+      "grade": "D",
       "gradeLabel": {
-        "zh": "高优先级，国际供应商允许，截止日期紧迫。",
-        "en": "High priority, international suppliers allowed, deadline is imminent."
+        "zh": "D-已错过/归档",
+        "en": "D — Missed / archived"
       },
       "nextAction": {
         "zh": "立即下载标书，确认截止时间（本地21 Dec 2026），准备投标。",
         "en": "Immediately download tender, confirm deadline (local 21 Dec 2026), and prepare bid."
       },
       "status": {
-        "zh": "开放中",
-        "en": "Open"
+        "zh": "已过期",
+        "en": "Expired"
       },
       "notes": {
-        "zh": "截止日期为21 Dec 2026，需在21日14:00前提交，为Grade A机会。",
-        "en": "Deadline is 21 Dec 2026, need to submit by 14:00 local time, Grade A opportunity."
+        "zh": "搜索结果中未发现明确的截止日期，且内容不完整，无法确认当前状态。",
+        "en": "No clear deadline found in search result; incomplete content; status unconfirmed."
       },
       "id": 140,
       "daysRemaining": 9
@@ -666,11 +666,122 @@
       },
       "id": 141,
       "daysRemaining": -8
+    },
+    {
+      "sample": false,
+      "verified": true,
+      "region": "domestic",
+      "discoveryDate": "2026-12-11",
+      "sourcePlatform": "中国政府采购网",
+      "issuer": "张家口职业技术学院",
+      "country": {
+        "zh": "中国",
+        "en": "China"
+      },
+      "projectName": "张家口职业技术学院2026年财经旅游教学资源采购项目A包B包第二次公开招标公告",
+      "projectNo": null,
+      "projectType": {
+        "zh": "公开招标",
+        "en": "Open Tender"
+      },
+      "summary": {
+        "zh": "采购财经旅游教学资源，含印刷服务（A包B包），截止日期未在搜索结果中明确。",
+        "en": "Procurement of finance and tourism teaching resources, including printing services (Package A & B); deadline not explicitly shown in search result."
+      },
+      "quantity": null,
+      "specs": null,
+      "fundingSource": null,
+      "publishDate": "2026-11-16",
+      "deadlineLocal": null,
+      "deadlineBeijing": null,
+      "currency": null,
+      "intlSuppliersAllowed": {
+        "zh": "允许",
+        "en": "Allowed"
+      },
+      "locallyRestricted": null,
+      "sourceUrl": "http://www.ccgp.gov.cn/cggg/dfgg/gkzb/202611/t20261116_27687972.htm",
+      "keyContact": null,
+      "budgetAmountCNY": null,
+      "grade": "C",
+      "gradeLabel": {
+        "zh": "Grade C",
+        "en": "Grade C"
+      },
+      "nextAction": {
+        "zh": "需核实截止日期，可能已过期。",
+        "en": "Need to verify deadline; may be expired."
+      },
+      "status": {
+        "zh": "开放中，截止日期未确认，需核实",
+        "en": "Open, deadline not confirmed — needs verification"
+      },
+      "notes": {
+        "zh": "搜索结果中未显示具体截止日期，无法确认当前状态。 公告未写明预算/金额，需核实是否达到50万元门槛。",
+        "en": "No explicit deadline shown in search result; status cannot be confirmed. No budget/amount stated in the notice; verify it meets the RMB 500,000 threshold."
+      },
+      "id": 142,
+      "amountUnverified": true
+    },
+    {
+      "sample": false,
+      "verified": true,
+      "region": "domestic",
+      "discoveryDate": "2026-12-11",
+      "sourcePlatform": "中国人民大学书报资料中心",
+      "issuer": "中国人民大学书报资料中心",
+      "country": {
+        "zh": "中国",
+        "en": "China"
+      },
+      "projectName": "中国人民大学书报资料中心 2027-2029 年印刷业务服务商入围项目招标公告 <br>（招标编号：XHTC-FW-2026-1998）",
+      "projectNo": "XHTC-FW-2026-1998",
+      "projectType": {
+        "zh": "招标",
+        "en": "Tender"
+      },
+      "summary": {
+        "zh": "2027-2029年印刷业务服务商入围项目，预算1200万元，三年服务。",
+        "en": "Inclusion of printing service providers for 2027-2029; 3-year service; budget 12 million RMB."
+      },
+      "quantity": null,
+      "specs": null,
+      "fundingSource": null,
+      "publishDate": null,
+      "deadlineLocal": null,
+      "deadlineBeijing": null,
+      "currency": null,
+      "intlSuppliersAllowed": {
+        "zh": "允许",
+        "en": "Allowed"
+      },
+      "locallyRestricted": null,
+      "sourceUrl": "http://zlzx.ruc.edu.cn/zxtzgg/9532.jhtml",
+      "keyContact": null,
+      "budgetAmountCNY": 12000000,
+      "grade": "C",
+      "gradeLabel": {
+        "zh": "Grade C",
+        "en": "Grade C"
+      },
+      "nextAction": {
+        "zh": "需核实截止日期及是否允许国际供应商参与。",
+        "en": "Need to verify deadline and international supplier eligibility."
+      },
+      "status": {
+        "zh": "开放中，截止日期未确认，需核实",
+        "en": "Open, deadline not confirmed — needs verification"
+      },
+      "notes": {
+        "zh": "搜索结果未提供截止日期，且未明确国际供应商资格。",
+        "en": "No deadline provided in search result; international supplier eligibility not explicitly stated."
+      },
+      "id": 143
     }
   ],
   "searchHealth": {
     "status": "ok",
-    "checkedAt": "2026-12-11T06:40:56.585Z",
+    "checkedAt": "2026-12-11T16:12:18.839Z",
     "searches": {
       "attempted": 22,
       "failed": 0
