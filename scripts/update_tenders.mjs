@@ -29,6 +29,7 @@ import { sendWechat, buildReminderMessage } from "./notify.mjs";
 import { fetchTedCandidates, pruneTedRows } from "./ted_source.mjs";
 import { collectDeadlineReminders, formatLeft } from "./reminders.mjs";
 import { expireStaleProjects } from "./expire.mjs";
+import { normalizeTitleForCompare, hasRelevantScope, isGenericNonTenderPage, isNearDuplicateTender, repairStatusInconsistencies } from "./quality.mjs";
 import { SEARCH_QUERIES } from "./queries.mjs";
 import { searchWith, chatWith, SEARCH_KEY_ENV, MODEL_KEY_ENV, PROVIDER_LABEL } from "./providers.mjs";
 
@@ -554,6 +555,8 @@ STRICT RULES:
 - If a search result is irrelevant (not about textbook/workbook/teacher's-guide printing), ignore it.
 - Do NOT create an entry based on speculation about what a document "might include" or "likely contains" (e.g. summarizing a result as "可能包括教育材料印刷" / "likely includes printing of educational materials"). If the search result content doesn't clearly and specifically confirm the tender is for printing (not just generic "educational materials" or "supplies"), leave it out rather than guessing.
 - Do NOT create an entry from a generic listing, index, calendar, or "current tenders" hub page (e.g. a page that just links out to many opportunities, like a "tender calendar" or a platform's homepage). Only create an entry for a specific, individually identifiable tender/procurement notice with its own reference number or clearly single subject matter. If a result is a hub page, ignore it (you may still use it to decide which platform to search further, but do not turn it into a project row).
+- Do NOT create an entry from a buyer-profile page, a procurement-analysis/summary page, an infrastructure/construction notice, or a publication-service notice that does not clearly involve printing textbooks/learning materials. Every new row must show either a printing service or textbook/learning-material procurement in the source.
+- The "country" field must be copied from the source itself (the notice title, snippet or source document). NEVER infer it from the query wording, nearby search results, or a different page. If the source document names a different country, use that country. If the country cannot be confirmed, set it to "未明确" / "Not specified" and grade the row C rather than inventing one.
 - If you are unsure about a field (deadline, quantity, etc.), omit that field rather than guessing.
 - Grade A = clearly open, international suppliers allowed, worth acting on today.
   Grade B = open but needs a clarifying email (eligibility, local-only ambiguity, etc).
@@ -562,6 +565,7 @@ STRICT RULES:
 
 DEADLINE / RECENCY RULE (read carefully — this has been a recurring error):
 - NEVER assign grade A or B unless you can see a specific deadline date in the search result content AND that date is on or after today (${new Date().toISOString().slice(0, 10)}). "Invitation to bid" or similar wording does NOT by itself mean the tender is still open — many procurement portals keep old, expired notices permanently online and searchable.
+- A "public bid opening" date is when bids are opened, NOT the submission deadline. Use the closing/submission deadline. If the result only gives a bid-opening date, treat the submission deadline as unconfirmed rather than copying that date.
 - Reference/project numbers often encode a year (e.g. "LITB-2024-9190307", "ITB-2025-...") — if the number implies a year clearly in the past relative to today, treat the tender as very likely expired (grade D) even if no explicit deadline is visible, unless the search result content explicitly confirms it is still open.
 - If you cannot find or confirm a specific, still-valid deadline for a result, grade it C at most (never A or B), and set status/notes to say the deadline could not be confirmed and needs verification — do not present it as an urgent, actionable opportunity.
 
@@ -821,20 +825,8 @@ function sanityCheckGrade(item) {
     }
   }
 
-// Aggregator sites decorate the same notice title differently, e.g.
-// "【招标公告】XX项目公开招标公告" vs "XX项目公开招标公告". Strip leading
-// bracketed labels ([...]/【...】/(...)) before comparing so mirrored copies match.
-function stripTitleDecorations(name) {
-  let t = String(name || "").trim();
-  for (let i = 0; i < 3; i++) {
-    const next = t.replace(/^\s*(?:【[^】]{1,12}】|\[[^\]]{1,12}\]|［[^］]{1,12}］|（[^）]{1,12}）|\([^)]{1,12}\))\s*/, "");
-    if (next === t) break;
-    t = next;
-  }
-  return t;
-}
 function normalizeKey(name, issuer) {
-  return [stripTitleDecorations(name), issuer].filter(Boolean).join("|").toLowerCase().replace(/\s+/g, " ").trim();
+  return [normalizeTitleForCompare(name), String(issuer || "").trim().toLowerCase().replace(/\s+/g, " ")].filter(Boolean).join("|");
 }
 
 // "未明确"/"Not specified"/etc. are placeholder non-values the LLM fills in
@@ -851,7 +843,7 @@ function isPlaceholderIssuer(v) {
   return PLACEHOLDER_VALUE.test(String(v || "").trim());
 }
 function normalizeNameOnlyKey(name) {
-  return stripTitleDecorations(name).toLowerCase().replace(/\s+/g, " ").trim();
+  return normalizeTitleForCompare(name);
 }
 
   let nextId = projects.reduce((max, p) => Math.max(max, p.id || 0), 0) + 1;
@@ -985,6 +977,16 @@ function normalizeNameOnlyKey(name) {
       console.warn(`Skipping duplicate: sourceUrl already tracked -> ${item.sourceUrl} (${item.projectName})`);
       continue;
     }
+    if (isGenericNonTenderPage(item)) {
+      console.warn(`Skipping generic listing/analysis page (not an individual tender): ${item.projectName}`);
+      continue;
+    }
+    const originalHit = hitByUrl.get(normUrl(item.sourceUrl));
+    const originalText = originalHit ? `${originalHit.title || ""} ${originalHit.content || ""}` : "";
+    if (!hasRelevantScope(item, originalText)) {
+      console.warn(`Skipping search result with no printing or learning-material scope: ${item.projectName}`);
+      continue;
+    }
     if (isOffScopeDomestic(item)) {
       console.warn(`Skipping out-of-scope domestic item (raw paper/consumables/ad-production, not a printing service): ${item.projectName}`);
       continue;
@@ -1007,6 +1009,11 @@ function normalizeNameOnlyKey(name) {
       console.warn(`Skipping duplicate: same project name tracked already (issuer unclear on one side, likely mirrored across aggregator sites) -> ${item.projectName}`);
       continue;
     }
+    const nearDuplicate = projects.find(p => isNearDuplicateTender(item, p));
+    if (nearDuplicate) {
+      console.warn(`Skipping near-duplicate: same notice already tracked as #${nearDuplicate.id} (${nearDuplicate.projectName}) -> ${item.projectName}`);
+      continue;
+    }
     item.id = nextId++;
     item.sample = false;
     item.verified = true;
@@ -1021,8 +1028,11 @@ function normalizeNameOnlyKey(name) {
     console.log(`Added new project #${item.id}: ${item.projectName}`);
   }
 
-  const expiredNow = expireStaleProjects(projects, new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10));
+  const todayYmd = new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10);
+  const expiredNow = expireStaleProjects(projects, todayYmd);
   if (expiredNow) { console.log(`Marked ${expiredNow} project(s) as expired (deadline passed) -> grade D.`); changed = true; }
+  const repairedStatuses = repairStatusInconsistencies(projects, todayYmd);
+  if (repairedStatuses) { console.log(`Repaired ${repairedStatuses} contradictory status/grade row(s).`); changed = true; }
   projects.forEach(recomputeDays);
 
   if (changed) {
