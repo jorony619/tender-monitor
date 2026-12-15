@@ -29,7 +29,7 @@ import { sendWechat, buildReminderMessage } from "./notify.mjs";
 import { fetchTedCandidates, pruneTedRows } from "./ted_source.mjs";
 import { collectDeadlineReminders, formatLeft } from "./reminders.mjs";
 import { expireStaleProjects } from "./expire.mjs";
-import { normalizeTitleForCompare, hasRelevantScope, isGenericNonTenderPage, isNearDuplicateTender, repairStatusInconsistencies } from "./quality.mjs";
+import { normalizeTitleForCompare, hasRelevantScope, isGenericNonTenderPage, isNearDuplicateTender, isAlreadyExpired, repairStatusInconsistencies } from "./quality.mjs";
 import { SEARCH_QUERIES } from "./queries.mjs";
 import { searchWith, chatWith, SEARCH_KEY_ENV, MODEL_KEY_ENV, PROVIDER_LABEL } from "./providers.mjs";
 
@@ -565,6 +565,7 @@ STRICT RULES:
 
 DEADLINE / RECENCY RULE (read carefully — this has been a recurring error):
 - NEVER assign grade A or B unless you can see a specific deadline date in the search result content AND that date is on or after today (${new Date().toISOString().slice(0, 10)}). "Invitation to bid" or similar wording does NOT by itself mean the tender is still open — many procurement portals keep old, expired notices permanently online and searchable.
+- Do NOT put an already-expired tender into "new" as a newly discovered opportunity. If its submission deadline is before today, list it in "skipped" instead.
 - A "public bid opening" date is when bids are opened, NOT the submission deadline. Use the closing/submission deadline. If the result only gives a bid-opening date, treat the submission deadline as unconfirmed rather than copying that date.
 - Reference/project numbers often encode a year (e.g. "LITB-2024-9190307", "ITB-2025-...") — if the number implies a year clearly in the past relative to today, treat the tender as very likely expired (grade D) even if no explicit deadline is visible, unless the search result content explicitly confirms it is still open.
 - If you cannot find or confirm a specific, still-valid deadline for a result, grade it C at most (never A or B), and set status/notes to say the deadline could not be confirmed and needs verification — do not present it as an urgent, actionable opportunity.
@@ -605,6 +606,7 @@ async function main() {
   const projects = data.projects || [];
 
   console.log(`Loaded ${projects.length} existing projects.`);
+  const todayYmd = new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10);
 
   // Kick off the World Bank official dataset fetch in parallel with the web
   // searches below — it's an independent source, no need to wait for it.
@@ -987,6 +989,10 @@ function normalizeNameOnlyKey(name) {
       console.warn(`Skipping search result with no printing or learning-material scope: ${item.projectName}`);
       continue;
     }
+    if (isAlreadyExpired(item, todayYmd)) {
+      console.warn(`Skipping newly found tender whose submission deadline has already passed: ${item.projectName}`);
+      continue;
+    }
     if (isOffScopeDomestic(item)) {
       console.warn(`Skipping out-of-scope domestic item (raw paper/consumables/ad-production, not a printing service): ${item.projectName}`);
       continue;
@@ -1028,7 +1034,6 @@ function normalizeNameOnlyKey(name) {
     console.log(`Added new project #${item.id}: ${item.projectName}`);
   }
 
-  const todayYmd = new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10);
   const expiredNow = expireStaleProjects(projects, todayYmd);
   if (expiredNow) { console.log(`Marked ${expiredNow} project(s) as expired (deadline passed) -> grade D.`); changed = true; }
   const repairedStatuses = repairStatusInconsistencies(projects, todayYmd);

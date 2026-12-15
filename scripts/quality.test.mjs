@@ -5,6 +5,7 @@ import {
   hasRelevantScope,
   isGenericNonTenderPage,
   isNearDuplicateTender,
+  isAlreadyExpired,
   repairStatusInconsistencies
 } from "./quality.mjs";
 
@@ -77,6 +78,12 @@ test("near-duplicate detection catches relisted notices but not different phases
     { ...base, projectName: "Printing of Numeracy Student Workbooks Tender, ID 153361331", deadlineBeijing: "2026-12-22" },
     { ...base, projectName: "Printing of Numeracy Student Workbooks and Teachers Guides", deadlineBeijing: "2027-03-22" }
   ), false);
+});
+
+test("a newly found tender with an already-past deadline is identified as expired", () => {
+  assert.equal(isAlreadyExpired({ deadlineBeijing: "2026-12-10 16:00" }, "2026-12-15"), true);
+  assert.equal(isAlreadyExpired({ deadlineBeijing: "2026-12-15 23:59" }, "2026-12-15"), false);
+  assert.equal(isAlreadyExpired({ deadlineBeijing: "" }, "2026-12-15"), false);
 });
 
 test("repairs future-deadline rows wrongly marked expired or deadline-unconfirmed", () => {

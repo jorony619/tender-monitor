@@ -100,6 +100,16 @@ function deadlineYmd(item) {
 }
 
 /**
+ * True only when a parseable deadline is already before the Beijing date.
+ * A missing/unknown deadline is not considered expired (the caller grades that
+ * separately), so this is safe to use as a pre-insertion filter.
+ */
+export function isAlreadyExpired(item, todayYmd) {
+  const deadline = deadlineYmd(item);
+  return Boolean(deadline && deadline < todayYmd);
+}
+
+/**
  * Catch the same notice re-listed under a new aggregator ID or with the
  * bid-opening sentence appended. This is intentionally stricter than title
  * equality: it requires the same buyer country, compatible deadlines, and
