@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-15T06:20:42.154Z",
+  "lastUpdated": "2026-12-15T07:07:22.846Z",
   "projects": [
     {
       "id": 1,
@@ -467,25 +467,26 @@
       },
       "sourceUrl": "https://info.xjtu.edu.cn/info/1045/48551.htm",
       "budgetAmountCNY": null,
-      "grade": "C",
+      "grade": "D",
       "gradeLabel": {
-        "zh": "开放，但优先级低/截止日期待核实",
-        "en": "Open, low priority / deadline to verify"
+        "zh": "D-已错过/归档",
+        "en": "D — Missed / archived"
       },
       "nextAction": {
         "zh": "向 tender@xjtu.edu.cn 咨询获取完整磋商文件及截止时间，确认是否符合中小企业资格。",
         "en": "Contact tender@xjtu.edu.cn for full negotiation documents and deadline; confirm SME eligibility."
       },
       "status": {
-        "zh": "开放，截止日期未确认，需核实",
-        "en": "Open, deadline not confirmed — needs verification"
+        "zh": "已过期",
+        "en": "Expired"
       },
       "notes": {
         "zh": "搜索摘要未显示具体截止日期及预算金额，需登录电子招投标平台核实。 公告未写明预算/金额，需核实是否达到50万元门槛。",
         "en": "Snippet does not show a specific deadline or budget; verify on the electronic bidding platform. No budget/amount stated in the notice; verify it meets the RMB 500,000 threshold."
       },
       "id": 138,
-      "amountUnverified": true
+      "amountUnverified": true,
+      "deadlineLocal": "2027-01-20"
     },
     {
       "sample": false,
@@ -577,7 +578,7 @@
       "specs": null,
       "fundingSource": null,
       "publishDate": "2026-11-16",
-      "deadlineLocal": null,
+      "deadlineLocal": "2026-12-20",
       "deadlineBeijing": null,
       "currency": null,
       "intlSuppliersAllowed": {
@@ -588,18 +589,18 @@
       "sourceUrl": "http://www.ccgp.gov.cn/cggg/dfgg/gkzb/202611/t20261116_27687972.htm",
       "keyContact": null,
       "budgetAmountCNY": null,
-      "grade": "C",
+      "grade": "D",
       "gradeLabel": {
-        "zh": "Grade C",
-        "en": "Grade C"
+        "zh": "D-已错过/归档",
+        "en": "D — Missed / archived"
       },
       "nextAction": {
         "zh": "需核实截止日期，可能已过期。",
         "en": "Need to verify deadline; may be expired."
       },
       "status": {
-        "zh": "开放中，截止日期未确认，需核实",
-        "en": "Open, deadline not confirmed — needs verification"
+        "zh": "已过期",
+        "en": "Expired"
       },
       "notes": {
         "zh": "搜索结果中未显示具体截止日期，无法确认当前状态。 公告未写明预算/金额，需核实是否达到50万元门槛。",
@@ -633,7 +634,7 @@
       "specs": null,
       "fundingSource": null,
       "publishDate": null,
-      "deadlineLocal": null,
+      "deadlineLocal": "2026-12-20",
       "deadlineBeijing": null,
       "currency": null,
       "intlSuppliersAllowed": {
@@ -644,18 +645,18 @@
       "sourceUrl": "http://zlzx.ruc.edu.cn/zxtzgg/9532.jhtml",
       "keyContact": null,
       "budgetAmountCNY": 12000000,
-      "grade": "C",
+      "grade": "D",
       "gradeLabel": {
-        "zh": "Grade C",
-        "en": "Grade C"
+        "zh": "D-已错过/归档",
+        "en": "D — Missed / archived"
       },
       "nextAction": {
         "zh": "需核实截止日期及是否允许国际供应商参与。",
         "en": "Need to verify deadline and international supplier eligibility."
       },
       "status": {
-        "zh": "开放中，截止日期未确认，需核实",
-        "en": "Open, deadline not confirmed — needs verification"
+        "zh": "已过期",
+        "en": "Expired"
       },
       "notes": {
         "zh": "搜索结果未提供截止日期，且未明确国际供应商资格。",
@@ -859,16 +860,13 @@
     }
   ],
   "searchHealth": {
-    "status": "degraded",
-    "checkedAt": "2026-12-15T06:20:42.154Z",
+    "status": "ok",
+    "checkedAt": "2026-12-15T07:07:22.846Z",
     "searches": {
       "attempted": 22,
       "failed": 0
     },
-    "modelError": "智谱 Model API error: 429 {\"error\":{\"code\":\"1305\",\"message\":\"该模型当前访问量过大，请您稍后再试\"}}",
-    "message": {
-      "zh": "部分或全部联网搜索失败，本次数据可能不完整，下方“无新项目”不代表真的没有。请查看 Actions 运行日志。",
-      "en": "Some or all web searches failed this run; data may be incomplete, so “no new projects” may be wrong. Check the Actions run log."
-    }
+    "modelError": null,
+    "message": null
   }
 }
