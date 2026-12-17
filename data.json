@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-16T12:11:07.790Z",
+  "lastUpdated": "2026-12-17T06:57:37.072Z",
   "projects": [
     {
       "id": 1,
@@ -34,7 +34,7 @@
       "publishDate": "2026-06-05",
       "deadlineLocal": "2026-06-15 10:00 GMT",
       "deadlineBeijing": "2026-06-15 18:00",
-      "daysRemaining": -185,
+      "daysRemaining": -186,
       "grade": "D",
       "gradeLabel": {
         "zh": "D-已错过/归档",
@@ -145,7 +145,7 @@
         "en": "Tender number LITB-2024-9190307 indicates 2024, deadline 2024-05-30, long expired."
       },
       "id": 47,
-      "daysRemaining": -931
+      "daysRemaining": -932
     },
     {
       "id": 51,
@@ -181,7 +181,7 @@
       "publishDate": "2026-11-02",
       "deadlineLocal": "2026-11-24 23:30 PNG time (UTC+10)",
       "deadlineBeijing": "2026-11-24 21:30",
-      "daysRemaining": -23,
+      "daysRemaining": -24,
       "currency": "PGK；国际投标人用USD / PGK; USD for international bidders",
       "deliveryTerms": "DAP (Incoterms 2020)（附件4按FCA报价，两者冲突，需澄清）",
       "deliveryLocation": "莱城港（8个省）；莫尔兹比港Motukea（中央省）/ Lae Port (8 provinces); Port Moresby Motukea (Central)",
@@ -342,7 +342,7 @@
         "en": "Taken directly from the public OSCE procurement portal listing (not web search, not AI-rewritten). Procedure: Request for Quotation (RFQ). Eligibility (registration certificate, years of experience, local licence/ISBN, etc.) is set by the bidding documents — do not assume foreign suppliers are allowed; submissions are normally by email only."
       },
       "id": 53,
-      "daysRemaining": -31
+      "daysRemaining": -32
     },
     {
       "sample": false,
@@ -388,7 +388,7 @@
         "en": "Taken directly from the public OSCE procurement portal listing (not web search, not AI-rewritten). Procedure: Request for Quotation (RFQ). Eligibility (registration certificate, years of experience, local licence/ISBN, etc.) is set by the bidding documents — do not assume foreign suppliers are allowed; submissions are normally by email only."
       },
       "id": 54,
-      "daysRemaining": -24
+      "daysRemaining": -25
     },
     {
       "sample": false,
@@ -434,7 +434,7 @@
         "en": "Taken directly from the public OSCE procurement portal listing (not web search, not AI-rewritten). Procedure: Request for Quotation (RFQ). Eligibility (registration certificate, years of experience, local licence/ISBN, etc.) is set by the bidding documents — do not assume foreign suppliers are allowed; submissions are normally by email only."
       },
       "id": 55,
-      "daysRemaining": -14
+      "daysRemaining": -15
     },
     {
       "sample": false,
@@ -551,7 +551,7 @@
         "en": "Project includes 'various printing services', confirm if it covers textbooks/workbooks; deadline was 04 Dec, may be expired, verify."
       },
       "id": 141,
-      "daysRemaining": -13
+      "daysRemaining": -14
     },
     {
       "sample": false,
@@ -709,25 +709,25 @@
       "sourceUrl": "https://www.sierraleonetenders.com/tender/printing-numeracy-student-workbooks-and-teachers-guides-there-will-be-public-bid-opening-tuesday-22-9232e5f.php",
       "keyContact": "未明确",
       "budgetAmountCNY": null,
-      "grade": "A",
+      "grade": "C",
       "gradeLabel": {
-        "zh": "值得行动",
-        "en": "Act on it"
+        "zh": "C-状态已自动校正，需核实",
+        "en": "C — Status corrected, needs verification"
       },
       "nextAction": {
         "zh": "立即联系采购方确认资格与细节。",
         "en": "Contact the procuring authority immediately to confirm eligibility and details."
       },
       "status": {
-        "zh": "开放",
-        "en": "Open"
+        "zh": "开放（截止日期需核实）",
+        "en": "Open (verify deadline)"
       },
       "notes": {
-        "zh": "招标页面标注投标截止 21 Dec 2026；22 Dec 2026 14:00 GMT 是公开开标时间，不是投标截止时间。重复转载的同一公告已合并。",
-        "en": "The listing gives a bid deadline of 21 Dec 2026; 22 Dec 2026 14:00 GMT is the public bid-opening time, not the submission deadline. Duplicate relistings of the same notice were merged."
+        "zh": "招标页面标注投标截止 21 Dec 2026；22 Dec 2026 14:00 GMT 是公开开标时间，不是投标截止时间。重复转载的同一公告已合并。 The listing gives a bid deadline of 21 Dec 2026; 22 Dec 2026 14:00 GMT is the public bid-opening time, not the submission deadline. Duplicate relistings of the same notice were merged. [自动校正：截止日期仍在未来，但原状态误标为已过期；已改为 C 类，需人工确认]",
+        "en": "The listing gives a bid deadline of 21 Dec 2026; 22 Dec 2026 14:00 GMT is the public bid-opening time, not the submission deadline. Duplicate relistings of the same notice were merged. [Auto-corrected: the deadline is still in the future but the row was marked expired; changed to grade C for manual review]"
       },
       "id": 144,
-      "daysRemaining": 5
+      "daysRemaining": 4
     },
     {
       "sample": false,
@@ -774,18 +774,18 @@
       "sourceUrl": "https://www.zambiatenders.com/tender/tender-supply-and-delivery-phase-three-3-course-books-learners-books-and-teachers-guides-2027-91fc381.php",
       "keyContact": "未明确",
       "budgetAmountCNY": null,
-      "grade": "C",
+      "grade": "D",
       "gradeLabel": {
-        "zh": "需核实",
-        "en": "Needs verification"
+        "zh": "D-已错过/归档",
+        "en": "D — Missed / archived"
       },
       "nextAction": {
         "zh": "需核实是否为教材印刷并确认截止日期。",
         "en": "Verify if it is for textbook printing and confirm the deadline."
       },
       "status": {
-        "zh": "开放中，截止日期未确认，需核实",
-        "en": "Open, deadline not confirmed — needs verification"
+        "zh": "已过期",
+        "en": "Expired"
       },
       "notes": {
         "zh": "页面未提供具体截止日期，需进一步核实。",
@@ -838,38 +838,99 @@
       "sourceUrl": "https://www.ugandatenders.com/tender/supply-text-books-928bdbd.php",
       "keyContact": "未明确",
       "budgetAmountCNY": null,
-      "grade": "B",
+      "grade": "C",
       "gradeLabel": {
-        "zh": "需核实",
-        "en": "Needs verification"
+        "zh": "C-状态已自动校正，需核实",
+        "en": "C — Status corrected, needs verification"
       },
       "nextAction": {
         "zh": "联系采购方确认是否允许国际供应商及教材范围。",
         "en": "Contact the procuring authority to confirm if international suppliers are allowed and the scope of textbooks."
       },
       "status": {
+        "zh": "开放（截止日期需核实）",
+        "en": "Open (verify deadline)"
+      },
+      "notes": {
+        "zh": "招标页面标注截止日期 2026-12-22；这是教材供应标，是否涉及印刷及是否允许国际供应商需进一步核实。 The listing gives a deadline of 22 Dec 2026. This is a textbook supply tender; whether it involves printing and whether international suppliers are eligible needs verification. [自动校正：截止日期仍在未来，但原状态误标为已过期；已改为 C 类，需人工确认]",
+        "en": "The listing gives a deadline of 22 Dec 2026. This is a textbook supply tender; whether it involves printing and whether international suppliers are eligible needs verification. [Auto-corrected: the deadline is still in the future but the row was marked expired; changed to grade C for manual review]"
+      },
+      "id": 149,
+      "daysRemaining": 4
+    },
+    {
+      "sample": false,
+      "verified": true,
+      "region": "international",
+      "discoveryDate": "2026-12-17",
+      "sourcePlatform": "TendersAndBids",
+      "issuer": "Zambia Ministry of Education",
+      "country": {
+        "zh": "赞比亚",
+        "en": "Zambia"
+      },
+      "projectName": "Tender for Supply and Delivery of Phase Three (3) Course Books (Learners- Books and Teachers- Guides) 2027",
+      "projectNo": "6609045480",
+      "projectType": {
+        "zh": "教材供应与印刷",
+        "en": "Textbook Supply and Printing"
+      },
+      "summary": {
+        "zh": "为2027年实施能力本位课程，供应与交付第三阶段课程用书（学生用书和教师指南）。",
+        "en": "Supply and Delivery of Phase Three (3) Course Books (Learners- Books and Teachers- Guides) for the 2027 Implementation of Competence Based Curriculum."
+      },
+      "quantity": {
+        "zh": "未明确",
+        "en": "Not specified"
+      },
+      "specs": {
+        "zh": "未明确",
+        "en": "Not specified"
+      },
+      "fundingSource": null,
+      "publishDate": null,
+      "deadlineLocal": null,
+      "deadlineBeijing": null,
+      "currency": "ZMW",
+      "intlSuppliersAllowed": {
+        "zh": "未明确",
+        "en": "Not specified"
+      },
+      "locallyRestricted": {
+        "zh": "未明确",
+        "en": "Not specified"
+      },
+      "sourceUrl": "https://www.tendersandbids.com/tenders/6609045480",
+      "keyContact": "Zambia Ministry of Education",
+      "budgetAmountCNY": null,
+      "grade": "C",
+      "gradeLabel": {
+        "zh": "C-待核实",
+        "en": "C — Needs verification"
+      },
+      "nextAction": {
+        "zh": "联系招标方确认是否接受国际供应商及具体要求",
+        "en": "Contact the tendering entity to confirm international supplier eligibility and specific requirements"
+      },
+      "status": {
         "zh": "开放",
         "en": "Open"
       },
       "notes": {
-        "zh": "招标页面标注截止日期 2026-12-22；这是教材供应标，是否涉及印刷及是否允许国际供应商需进一步核实。",
-        "en": "The listing gives a deadline of 22 Dec 2026. This is a textbook supply tender; whether it involves printing and whether international suppliers are eligible needs verification."
+        "zh": "截止日期在搜索结果中未明确，需进一步核实。 [自动降级：未能确认具体截止日期，需人工核实是否仍然有效]",
+        "en": "Closing date not explicitly provided in the search result; needs verification. [Auto-downgraded: no confirmed deadline found, needs manual verification]"
       },
-      "id": 149,
-      "daysRemaining": 5
+      "id": 150
     }
   ],
   "searchHealth": {
-    "status": "degraded",
-    "checkedAt": "2026-12-16T12:11:07.790Z",
+    "status": "ok",
+    "checkedAt": "2026-12-17T06:57:37.072Z",
     "searches": {
       "attempted": 22,
       "failed": 0
     },
-    "modelError": "智谱 Model API error: 429 {\"error\":{\"code\":\"1305\",\"message\":\"该模型当前访问量过大，请您稍后再试\"}}",
-    "message": {
-      "zh": "部分或全部联网搜索失败，本次数据可能不完整，下方“无新项目”不代表真的没有。请查看 Actions 运行日志。",
-      "en": "Some or all web searches failed this run; data may be incomplete, so “no new projects” may be wrong. Check the Actions run log."
-    }
+    "modelError": null,
+    "message": null
   }
 }
