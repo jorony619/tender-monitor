@@ -698,6 +698,25 @@ function fieldRow(label, value, mono){
   return `<div class="field"><div class="k">${label}</div><div class="${cls}">${value || (lang==='zh'?'待确认':'TBD')}</div></div>`;
 }
 
+// The OSCE procurement portal now geoblocks some regions (HTTP 462), including
+// mainland China. The official links stay intact for provenance, but show a
+// readable mirror next to them so the notice can still be opened from there.
+function sourceLinksHtml(p){
+  if(!p.sourceUrl) return fieldRow(T[lang].fields.attachment, pick(p.attachment));
+  const original = p.sourceUrl;
+  const isOsce = /^https?:\/\/procurement\.osce\.org\//i.test(original);
+  const label = pick(p.attachment) || (lang==='zh'?'查看原文':'View source');
+  if(!isOsce){
+    return `<div class="field"><div class="k">${T[lang].fields.attachment}</div><div class="v"><a href="${original}" target="_blank" rel="noopener" style="color:var(--amber)">${label} ↗</a></div></div>`;
+  }
+  const mirror = 'https://r.jina.ai/' + original;
+  return `<div class="field"><div class="k">${T[lang].fields.attachment}</div><div class="v">
+    <a href="${mirror}" target="_blank" rel="noopener" style="color:var(--amber)">${lang==='zh'?'镜像查看原文（文字版）':'View source via mirror (text)'} ↗</a>
+    <div style="margin-top:6px"><a href="${original}" target="_blank" rel="noopener" style="color:var(--muted)">${lang==='zh'?'OSCE 官方链接':'OSCE official link'} ↗</a></div>
+    <div style="font-size:11px;line-height:1.5;color:var(--muted-2);margin-top:4px">${lang==='zh'?'OSCE 官网在中国大陆等地区会返回 462 Forbidden Region；官方链接打不开时请使用上面的镜像。':'OSCE returns HTTP 462 Forbidden Region in some regions such as mainland China; use the mirror above if the official link fails.'}</div>
+  </div></div>`;
+}
+
 function openDrawer(id){
   const p = projects.find(x=>x.id===id);
   const t = T[lang];
@@ -755,7 +774,7 @@ function openDrawer(id){
       ${fieldRow(f.pastPerformance, pick(p.pastPerformance))}
       ${fieldRow(f.bondRequirement, pick(p.bondRequirement))}
       ${fieldRow(f.customsResponsibility, pick(p.customsResponsibility))}
-      ${p.sourceUrl ? `<div class="field"><div class="k">${f.attachment}</div><div class="v"><a href="${p.sourceUrl}" target="_blank" rel="noopener" style="color:var(--amber)">${pick(p.attachment) || (lang==='zh'?'查看原文':'View source')} ↗</a></div></div>` : fieldRow(f.attachment, pick(p.attachment))}
+      ${sourceLinksHtml(p)}
       ${fieldRow(f.keyContact, p.keyContact)}
       ${fieldRow(f.openQuestions, pick(p.openQuestions))}
     </div>
