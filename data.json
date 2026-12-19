@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-18T06:20:46.540Z",
+  "lastUpdated": "2026-12-19T00:06:03.335Z",
   "projects": [
     {
       "id": 1,
@@ -921,6 +921,52 @@
         "en": "Closing date not explicitly provided in the search result; needs verification. [Auto-downgraded: no confirmed deadline found, needs manual verification]"
       },
       "id": 150
+    },
+    {
+      "sample": false,
+      "verified": true,
+      "region": "international",
+      "discoveryDate": "2026-12-19",
+      "sourcePlatform": "TED 欧盟官方招标库 / TED (ted.europa.eu)",
+      "issuer": "Stichting Openbaar Voortgezet Onderwijs Gouda",
+      "country": {
+        "zh": "NLD",
+        "en": "NLD"
+      },
+      "projectName": "Netherlands – School books – Leermiddelen",
+      "projectNo": "790637-2026",
+      "projectType": {
+        "zh": "教材/出版物印刷",
+        "en": "Textbook / publication printing"
+      },
+      "summary": {
+        "zh": "Stichting Openbaar Voortgezet Onderwijs Gouda 在 TED 发布的公告：Netherlands – School books – Leermiddelen",
+        "en": "Notice published on TED by Stichting Openbaar Voortgezet Onderwijs Gouda: Netherlands – School books – Leermiddelen"
+      },
+      "fundingSource": "Stichting Openbaar Voortgezet Onderwijs Gouda",
+      "publishDate": "2026-11-13",
+      "deadlineLocal": "2027-01-13",
+      "deadlineBeijing": "2027-01-13 23:59",
+      "sourceUrl": "https://ted.europa.eu/en/notice/-/detail/790637-2026",
+      "grade": "B",
+      "gradeLabel": {
+        "zh": "B-发邮件确认",
+        "en": "B — Confirm by email"
+      },
+      "nextAction": {
+        "zh": "打开公告页，核对是否允许欧盟以外的供应商投标（中国企业通常需要确认资格）、语言要求、交期与保函要求。",
+        "en": "Open the notice, check whether suppliers from outside the EU may bid (Chinese companies usually need to confirm eligibility), language, delivery date and guarantee requirements."
+      },
+      "status": {
+        "zh": "新发现",
+        "en": "Newly discovered"
+      },
+      "notes": {
+        "zh": "来自欧盟 TED 官方检索接口（直接抓取，未经AI改写）。欧盟成员国教育部门招标多为本国语言，且不一定向中国供应商开放，以招标文件为准。",
+        "en": "Taken directly from the official TED search API (not web search, not AI-rewritten). EU education tenders are often in the national language and may not be open to Chinese suppliers; the tender documents decide."
+      },
+      "id": 151,
+      "daysRemaining": 25
     }
   ],
   "searchHealth": {
