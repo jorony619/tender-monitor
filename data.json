@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-19T06:03:59.168Z",
+  "lastUpdated": "2026-12-20T05:57:57.895Z",
   "projects": [
     {
       "id": 1,
@@ -34,7 +34,7 @@
       "publishDate": "2026-06-05",
       "deadlineLocal": "2026-06-15 10:00 GMT",
       "deadlineBeijing": "2026-06-15 18:00",
-      "daysRemaining": -188,
+      "daysRemaining": -189,
       "grade": "D",
       "gradeLabel": {
         "zh": "D-已错过/归档",
@@ -145,7 +145,7 @@
         "en": "Tender number LITB-2024-9190307 indicates 2024, deadline 2024-05-30, long expired."
       },
       "id": 47,
-      "daysRemaining": -934
+      "daysRemaining": -935
     },
     {
       "id": 51,
@@ -181,7 +181,7 @@
       "publishDate": "2026-11-02",
       "deadlineLocal": "2026-11-24 23:30 PNG time (UTC+10)",
       "deadlineBeijing": "2026-11-24 21:30",
-      "daysRemaining": -26,
+      "daysRemaining": -27,
       "currency": "PGK；国际投标人用USD / PGK; USD for international bidders",
       "deliveryTerms": "DAP (Incoterms 2020)（附件4按FCA报价，两者冲突，需澄清）",
       "deliveryLocation": "莱城港（8个省）；莫尔兹比港Motukea（中央省）/ Lae Port (8 provinces); Port Moresby Motukea (Central)",
@@ -342,7 +342,7 @@
         "en": "Taken directly from the public OSCE procurement portal listing (not web search, not AI-rewritten). Procedure: Request for Quotation (RFQ). Eligibility (registration certificate, years of experience, local licence/ISBN, etc.) is set by the bidding documents — do not assume foreign suppliers are allowed; submissions are normally by email only."
       },
       "id": 53,
-      "daysRemaining": -34
+      "daysRemaining": -35
     },
     {
       "sample": false,
@@ -388,7 +388,7 @@
         "en": "Taken directly from the public OSCE procurement portal listing (not web search, not AI-rewritten). Procedure: Request for Quotation (RFQ). Eligibility (registration certificate, years of experience, local licence/ISBN, etc.) is set by the bidding documents — do not assume foreign suppliers are allowed; submissions are normally by email only."
       },
       "id": 54,
-      "daysRemaining": -27
+      "daysRemaining": -28
     },
     {
       "sample": false,
@@ -434,7 +434,7 @@
         "en": "Taken directly from the public OSCE procurement portal listing (not web search, not AI-rewritten). Procedure: Request for Quotation (RFQ). Eligibility (registration certificate, years of experience, local licence/ISBN, etc.) is set by the bidding documents — do not assume foreign suppliers are allowed; submissions are normally by email only."
       },
       "id": 55,
-      "daysRemaining": -17
+      "daysRemaining": -18
     },
     {
       "sample": false,
@@ -551,7 +551,7 @@
         "en": "Project includes 'various printing services', confirm if it covers textbooks/workbooks; deadline was 04 Dec, may be expired, verify."
       },
       "id": 141,
-      "daysRemaining": -16
+      "daysRemaining": -17
     },
     {
       "sample": false,
@@ -727,7 +727,7 @@
         "en": "The listing gives a bid deadline of 21 Dec 2026; 22 Dec 2026 14:00 GMT is the public bid-opening time, not the submission deadline. Duplicate relistings of the same notice were merged. [Auto-corrected: the deadline is still in the future but the row was marked expired; changed to grade C for manual review] [Auto-corrected: the deadline is still in the future but the row was marked expired; changed to grade C for manual review]"
       },
       "id": 144,
-      "daysRemaining": 2
+      "daysRemaining": 1
     },
     {
       "sample": false,
@@ -856,7 +856,7 @@
         "en": "The listing gives a deadline of 22 Dec 2026. This is a textbook supply tender; whether it involves printing and whether international suppliers are eligible needs verification. [Auto-corrected: the deadline is still in the future but the row was marked expired; changed to grade C for manual review] [Auto-corrected: the deadline is still in the future but the row was marked expired; changed to grade C for manual review]"
       },
       "id": 149,
-      "daysRemaining": 2
+      "daysRemaining": 1
     },
     {
       "sample": false,
@@ -926,28 +926,89 @@
       "sample": false,
       "verified": true,
       "region": "international",
-      "discoveryDate": "2026-12-19",
+      "discoveryDate": "2026-12-20",
       "sourcePlatform": "TED 欧盟官方招标库 / TED (ted.europa.eu)",
-      "issuer": "Stichting Openbaar Voortgezet Onderwijs Gouda",
+      "issuer": "European Commission",
+      "country": {
+        "zh": "未明确",
+        "en": "Not specified"
+      },
+      "projectName": "Netherlands – School books – Leermiddelen",
+      "projectNo": "790637-2026",
+      "projectType": {
+        "zh": "印刷服务 / 教育材料采购",
+        "en": "Printing services / Educational material procurement"
+      },
+      "summary": {
+        "zh": "荷兰学校教材采购，涉及印刷服务。",
+        "en": "School book procurement in the Netherlands, involving printing services."
+      },
+      "fundingSource": "欧盟",
+      "publishDate": "2026-12-20",
+      "deadlineLocal": null,
+      "deadlineBeijing": null,
+      "sourceUrl": "https://ted.europa.eu/en/notice/-/detail/790637-2026",
+      "grade": "C",
+      "gradeLabel": {
+        "zh": "开放但截止日期需核实",
+        "en": "Open but deadline needs verification"
+      },
+      "nextAction": {
+        "zh": "访问欧盟官方招标库查看完整标书详情。",
+        "en": "Visit the TED portal to view full tender details."
+      },
+      "status": {
+        "zh": "新发现",
+        "en": "Newly discovered"
+      },
+      "notes": {
+        "zh": "结果仅提供了标题和编号，完整标书需登录查看；未明确是否仍处于投标阶段。",
+        "en": "Result only provides title and reference; full tender requires login; eligibility and open status unclear."
+      },
+      "id": 151,
+      "daysRemaining": 24,
+      "specs": {
+        "zh": "未明确",
+        "en": "Not specified"
+      },
+      "currency": null,
+      "intlSuppliersAllowed": {
+        "zh": "未明确",
+        "en": "Not specified"
+      },
+      "locallyRestricted": {
+        "zh": "未明确",
+        "en": "Not specified"
+      },
+      "keyContact": null,
+      "budgetAmountCNY": null
+    },
+    {
+      "sample": false,
+      "verified": true,
+      "region": "international",
+      "discoveryDate": "2026-12-20",
+      "sourcePlatform": "TED 欧盟官方招标库 / TED (ted.europa.eu)",
+      "issuer": "Stichting Gewoon Speciaal Onderwijs",
       "country": {
         "zh": "NLD",
         "en": "NLD"
       },
-      "projectName": "Netherlands – School books – Leermiddelen",
-      "projectNo": "790637-2026",
+      "projectName": "Netherlands – School books – Europese aanbesteding Leermiddelen GS Onderwijs",
+      "projectNo": "791653-2026",
       "projectType": {
         "zh": "教材/出版物印刷",
         "en": "Textbook / publication printing"
       },
       "summary": {
-        "zh": "Stichting Openbaar Voortgezet Onderwijs Gouda 在 TED 发布的公告：Netherlands – School books – Leermiddelen",
-        "en": "Notice published on TED by Stichting Openbaar Voortgezet Onderwijs Gouda: Netherlands – School books – Leermiddelen"
+        "zh": "Stichting Gewoon Speciaal Onderwijs 在 TED 发布的公告：Netherlands – School books – Europese aanbesteding Leermiddelen GS Onderwijs",
+        "en": "Notice published on TED by Stichting Gewoon Speciaal Onderwijs: Netherlands – School books – Europese aanbesteding Leermiddelen GS Onderwijs"
       },
-      "fundingSource": "Stichting Openbaar Voortgezet Onderwijs Gouda",
+      "fundingSource": "Stichting Gewoon Speciaal Onderwijs",
       "publishDate": "2026-11-13",
-      "deadlineLocal": "2027-01-13",
-      "deadlineBeijing": "2027-01-13 23:59",
-      "sourceUrl": "https://ted.europa.eu/en/notice/-/detail/790637-2026",
+      "deadlineLocal": "2027-01-07",
+      "deadlineBeijing": "2027-01-07 23:59",
+      "sourceUrl": "https://ted.europa.eu/en/notice/-/detail/791653-2026",
       "grade": "B",
       "gradeLabel": {
         "zh": "B-发邮件确认",
@@ -965,21 +1026,78 @@
         "zh": "来自欧盟 TED 官方检索接口（直接抓取，未经AI改写）。欧盟成员国教育部门招标多为本国语言，且不一定向中国供应商开放，以招标文件为准。",
         "en": "Taken directly from the official TED search API (not web search, not AI-rewritten). EU education tenders are often in the national language and may not be open to Chinese suppliers; the tender documents decide."
       },
-      "id": 151,
-      "daysRemaining": 24
+      "id": 152,
+      "daysRemaining": 17
+    },
+    {
+      "sample": false,
+      "verified": true,
+      "region": "international",
+      "discoveryDate": "2026-12-20",
+      "sourcePlatform": "UNGM",
+      "issuer": "ILO Mongolia",
+      "country": {
+        "zh": "蒙古",
+        "en": "Mongolia"
+      },
+      "projectName": "Request for Quotation: Provision of Printing and Publishing Services for Project Knowledge Products and Training Materials (ILO Mongolia)",
+      "projectNo": "323646",
+      "projectType": {
+        "zh": "印刷与出版服务",
+        "en": "Printing and Publishing Services"
+      },
+      "summary": {
+        "zh": "国际劳工组织蒙古局关于项目知识产品和培训材料的印刷与出版服务询价。",
+        "en": "ILO Mongolia RFQ for printing and publishing services for project knowledge products and training materials."
+      },
+      "specs": {
+        "zh": "未明确",
+        "en": "Not specified"
+      },
+      "fundingSource": "ILO",
+      "publishDate": "2026-12-20",
+      "deadlineLocal": null,
+      "deadlineBeijing": null,
+      "currency": null,
+      "intlSuppliersAllowed": {
+        "zh": "未明确",
+        "en": "Not specified"
+      },
+      "locallyRestricted": {
+        "zh": "未明确",
+        "en": "Not specified"
+      },
+      "sourceUrl": "https://www.ungm.org/Public/Notice/323646",
+      "keyContact": null,
+      "budgetAmountCNY": null,
+      "grade": "C",
+      "gradeLabel": {
+        "zh": "开放但截止日期需核实",
+        "en": "Open but deadline needs verification"
+      },
+      "nextAction": {
+        "zh": "访问UNGM查看完整标书、报价截止时间和资格要求。",
+        "en": "Visit UNGM to view full tender, deadline, and qualification requirements."
+      },
+      "status": {
+        "zh": "新发现",
+        "en": "Newly discovered"
+      },
+      "notes": {
+        "zh": "结果仅显示标题和链接，未明确是否仍处于投标阶段。",
+        "en": "Result only shows title and link; open status and deadline unclear."
+      },
+      "id": 153
     }
   ],
   "searchHealth": {
-    "status": "degraded",
-    "checkedAt": "2026-12-19T06:03:59.168Z",
+    "status": "ok",
+    "checkedAt": "2026-12-20T05:57:57.895Z",
     "searches": {
       "attempted": 22,
       "failed": 0
     },
-    "modelError": "智谱 Model API error: 429 {\"error\":{\"code\":\"1302\",\"message\":\"您的账户已达到速率限制，请您控制请求频率\"}}",
-    "message": {
-      "zh": "部分或全部联网搜索失败，本次数据可能不完整，下方“无新项目”不代表真的没有。请查看 Actions 运行日志。",
-      "en": "Some or all web searches failed this run; data may be incomplete, so “no new projects” may be wrong. Check the Actions run log."
-    }
+    "modelError": null,
+    "message": null
   }
 }
