@@ -353,7 +353,7 @@ const T = {
     srcTitle:"数据来源与更新方式", srcChecked:"上次核查：",
     srcNote:"官方直连渠道（OSCE 官方采购网站、世界银行数据集、欧盟 TED、UNGM 公开公告）每 4 小时自动检查一次；博查网页搜索 + AI 核实每天北京时间约 9 点运行一次，覆盖 UNGM、UNICEF、ADB 以及各国教育部/国家采购网站（多语种检索，不保证全部收录）。UNGM 会拦截 GitHub 服务器，直连通常失败，建议同时在 UNGM 里设置邮件提醒。所有项目都带来源链接，不会编造不存在的项目或截止日期。有新的 A/B 类项目、以及 A/B 类项目截止前 3 天和 1 天，会推送到微信。下面是各平台的公开招标检索入口，也可以直接点开自行查看。",
     all:"全部", noResults:"没有符合筛选条件的项目",
-    daysOver:"天前截止", daysLeft:"天后截止", daysNA:"待定", daysExpired:"已过期",
+    daysOver:"天前截止", daysLeft:"天后截止", hoursLeft:"小时后截止", daysNA:"待定", daysExpired:"已过期",
     sample:"示例记录",
     sections:{
       basic:"基本信息", scope:"数量与规格", schedule:"时间节点", bidding:"投标方式与资格",
@@ -384,7 +384,7 @@ const T = {
     srcTitle:"Data sources & how updates work", srcChecked:"Last checked: ",
     srcNote:"Official direct sources (OSCE procurement portal, World Bank dataset, EU TED, UNGM public notices) are checked automatically every 4 hours; Bocha web search + AI verification runs once a day at about 09:00 Beijing time and covers UNGM, UNICEF, ADB and national ministries of education / national e-procurement sites (multilingual queries, not guaranteed to be complete). UNGM blocks GitHub's servers, so its direct fetch usually fails — also set up email alerts inside UNGM. Every project carries a source link; nothing is invented. New A/B-grade projects, and A/B projects 3 days and 1 day before their deadline, are pushed to WeChat. The links below are the platforms' own public tender search pages if you want to check directly.",
     all:"All", noResults:"No projects match the current filters",
-    daysOver:"days overdue", daysLeft:"days left", daysNA:"TBD", daysExpired:"Expired",
+    daysOver:"days overdue", daysLeft:"days left", hoursLeft:"hours left", daysNA:"TBD", daysExpired:"Expired",
     sample:"Sample record",
     sections:{
       basic:"Basic information", scope:"Quantity & specification", schedule:"Timeline",
@@ -548,13 +548,14 @@ async function loadData(){
 }
 
 function recomputeDays(p){
-  if(p.deadlineBeijing){
-    const m = String(p.deadlineBeijing).match(/(\d{4})-(\d{2})-(\d{2})/);
-    if(m){
-      const deadline = Date.UTC(+m[1], +m[2]-1, +m[3]) - 8*3600*1000; // treat as Beijing time midnight-ish
-      const now = Date.now();
-      p.daysRemaining = Math.round((deadline - now) / 86400000);
-    }
+  const m = String(p.deadlineBeijing || '').match(/(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{1,2}):(\d{2}))?/);
+  if(m){
+    const h = m[4] !== undefined ? +m[4] : 23;
+    const mi = m[5] !== undefined ? +m[5] : 59;
+    const deadline = Date.UTC(+m[1], +m[2]-1, +m[3], h, mi) - 8*3600*1000;
+    const diff = deadline - Date.now();
+    p.daysRemaining = Math.floor(diff / 86400000);
+    p.hoursRemaining = Math.ceil(diff / 3600000);
   }
   return p;
 }
@@ -659,9 +660,13 @@ function render(){
     const t = T[lang];
     let daysHtml = `<div class="days-block"><div class="d-num" style="color:var(--muted-2)">—</div><div class="d-lbl">${t.daysNA}</div></div>`;
     if(typeof p.daysRemaining === 'number'){
-      const cls = p.daysRemaining < 0 ? 'over' : (p.daysRemaining <= 7 ? 'soon' : 'ok');
-      const lbl = p.daysRemaining < 0 ? t.daysOver : t.daysLeft;
-      daysHtml = `<div class="days-block ${cls}"><div class="d-num">${Math.abs(p.daysRemaining)}</div><div class="d-lbl">${lbl}</div></div>`;
+      if(p.daysRemaining === 0 && typeof p.hoursRemaining === 'number' && p.hoursRemaining > 0){
+        daysHtml = `<div class="days-block soon"><div class="d-num" style="font-size:13px">${p.hoursRemaining}</div><div class="d-lbl">${t.hoursLeft}</div></div>`;
+      } else {
+        const cls = p.daysRemaining < 0 ? 'over' : (p.daysRemaining <= 7 ? 'soon' : 'ok');
+        const lbl = p.daysRemaining < 0 ? t.daysOver : t.daysLeft;
+        daysHtml = `<div class="days-block ${cls}"><div class="d-num">${Math.abs(p.daysRemaining)}</div><div class="d-lbl">${lbl}</div></div>`;
+      }
     } else if(p.grade === 'D'){
       // Already confirmed expired/archived (grade D), but we don't have a
       // parseable deadline to count days from — show the known reference

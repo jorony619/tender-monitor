@@ -26,7 +26,7 @@ export const TED_CPV = ["22100000", "22110000", "22111000", "22112000", "2211300
 // rejects a field name (HTTP 400 "unsupported value") we retry with the minimal set so a
 // wrong guess degrades gracefully (no deadline/country) instead of losing the whole source.
 const FIELD_SETS = [
-  ["publication-number", "notice-title", "buyer-name", "organisation-country-buyer", "publication-date", "deadline-receipt-tender-date-lot", "notice-type"],
+  ["publication-number", "notice-title", "buyer-name", "organisation-country-buyer", "publication-date", "deadline-receipt-tender-date-lot", "deadline-receipt-tender-time-lot", "notice-type"],
   ["publication-number", "notice-title", "buyer-name", "publication-date", "deadline-receipt-tender-date-lot", "notice-type"],
   ["publication-number", "notice-title", "buyer-name", "publication-date"]
 ];
@@ -94,12 +94,34 @@ export function parseTedDate(v) {
   return { ymd, beijing: new Date(utc + 8 * 3600000).toISOString().slice(0, 16).replace("T", " ") };
 }
 
+/**
+ * TED's search API exposes the submission date and time as two separate
+ * fields. Merge them (date "2027-01-13+01:00", time "09:00:00+01:00") before
+ * converting to Beijing time. If the time field is absent, fall back to the
+ * date-only parser (which uses end of day).
+ */
+export function parseTedDeadline(dateValue, timeValue) {
+  const dateText = pickText(Array.isArray(dateValue) ? dateValue[0] : dateValue);
+  const timeText = pickText(Array.isArray(timeValue) ? timeValue[0] : timeValue);
+  if (!dateText) return null;
+  if (!timeText) return parseTedDate(dateValue);
+  const dm = dateText.match(/^(\d{4})-?(\d{2})-?(\d{2})/);
+  const tm = timeText.match(/^(\d{2}):(\d{2})(?::\d{2})?\s*(Z|[+-]\d{2}:?\d{2})?/);
+  if (!dm || !tm) return parseTedDate(dateValue);
+  const dateOffset = (dateText.match(/(Z|[+-]\d{2}:?\d{2})\s*$/) || [])[1] || "";
+  const offset = tm[3] || dateOffset;
+  return parseTedDate(`${dm[1]}-${dm[2]}-${dm[3]}T${tm[1]}:${tm[2]}${offset}`);
+}
+
 export function tedToProject(n, todayYmd) {
   const pubNo = pickText(n["publication-number"]);
   const title = decodeEntities(pickText(n["notice-title"]));
   const buyer = pickText(n["buyer-name"]);
   const country = pickText(n["organisation-country-buyer"] || n["buyer-country"]);
-  const dl = parseTedDate(n["deadline-receipt-tender-date-lot"] || n["deadline-receipt-tenders-date-lot"]);
+  const dl = parseTedDeadline(
+    n["deadline-receipt-tender-date-lot"] || n["deadline-receipt-tenders-date-lot"],
+    n["deadline-receipt-tender-time-lot"]
+  );
   const pub = parseTedDate(n["publication-date"]);
   const isOpen = dl ? dl.ymd >= todayYmd : true;
   const isEdu = EDU_RE.test(title) || /minist|educat|school|ministerio|éducation|bildung/i.test(buyer);
@@ -219,7 +241,10 @@ export async function fetchTedCandidates({ fetchWithTimeout, today, logger = con
     if (!isTextbookNotice(title)) continue;
     const open = isOpenCallType(n["notice-type"]);
     if (open === false) { skippedResults++; continue; } // award / modification / prior-information notice
-    const dl = parseTedDate(n["deadline-receipt-tender-date-lot"] || n["deadline-receipt-tenders-date-lot"]);
+    const dl = parseTedDeadline(
+      n["deadline-receipt-tender-date-lot"] || n["deadline-receipt-tenders-date-lot"],
+      n["deadline-receipt-tender-time-lot"]
+    );
     // No submission deadline = not an open call (award notices have none); past deadline = closed.
     if (!dl) { skippedResults++; continue; }
     if (dl.ymd < todayYmd) { skippedExpired++; continue; }

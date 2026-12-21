@@ -34,7 +34,7 @@
       "publishDate": "2026-06-05",
       "deadlineLocal": "2026-06-15 10:00 GMT",
       "deadlineBeijing": "2026-06-15 18:00",
-      "daysRemaining": -190,
+      "daysRemaining": -189,
       "grade": "D",
       "gradeLabel": {
         "zh": "D-已错过/归档",
@@ -181,7 +181,7 @@
       "publishDate": "2026-11-02",
       "deadlineLocal": "2026-11-24 23:30 PNG time (UTC+10)",
       "deadlineBeijing": "2026-11-24 21:30",
-      "daysRemaining": -28,
+      "daysRemaining": -27,
       "currency": "PGK；国际投标人用USD / PGK; USD for international bidders",
       "deliveryTerms": "DAP (Incoterms 2020)（附件4按FCA报价，两者冲突，需澄清）",
       "deliveryLocation": "莱城港（8个省）；莫尔兹比港Motukea（中央省）/ Lae Port (8 provinces); Port Moresby Motukea (Central)",
@@ -342,7 +342,7 @@
         "en": "Taken directly from the public OSCE procurement portal listing (not web search, not AI-rewritten). Procedure: Request for Quotation (RFQ). Eligibility (registration certificate, years of experience, local licence/ISBN, etc.) is set by the bidding documents — do not assume foreign suppliers are allowed; submissions are normally by email only."
       },
       "id": 53,
-      "daysRemaining": -36
+      "daysRemaining": -35
     },
     {
       "sample": false,
@@ -388,7 +388,7 @@
         "en": "Taken directly from the public OSCE procurement portal listing (not web search, not AI-rewritten). Procedure: Request for Quotation (RFQ). Eligibility (registration certificate, years of experience, local licence/ISBN, etc.) is set by the bidding documents — do not assume foreign suppliers are allowed; submissions are normally by email only."
       },
       "id": 54,
-      "daysRemaining": -29
+      "daysRemaining": -28
     },
     {
       "sample": false,
@@ -434,7 +434,7 @@
         "en": "Taken directly from the public OSCE procurement portal listing (not web search, not AI-rewritten). Procedure: Request for Quotation (RFQ). Eligibility (registration certificate, years of experience, local licence/ISBN, etc.) is set by the bidding documents — do not assume foreign suppliers are allowed; submissions are normally by email only."
       },
       "id": 55,
-      "daysRemaining": -19
+      "daysRemaining": -18
     },
     {
       "sample": false,
@@ -686,8 +686,8 @@
         "en": "UNICEF Sierra Leone is printing numeracy student workbooks and teachers' guides; bid deadline 21 Dec 2026, public bid opening 22 Dec 2026 at 14:00 GMT."
       },
       "quantity": {
-        "zh": "Numeracy Student Workbooks and Teachers Guides",
-        "en": "Numeracy Student Workbooks and Teachers Guides"
+        "zh": "未明确",
+        "en": "Not specified"
       },
       "specs": {
         "zh": "未明确",
@@ -695,8 +695,8 @@
       },
       "fundingSource": "政府",
       "publishDate": "2026-12-01",
-      "deadlineLocal": "2026-12-22",
-      "deadlineBeijing": "2026-12-22 06:00",
+      "deadlineLocal": "2026-12-21 (end of day)",
+      "deadlineBeijing": "2026-12-22 07:59",
       "currency": "未明确",
       "intlSuppliersAllowed": {
         "zh": "未明确",
@@ -709,22 +709,22 @@
       "sourceUrl": "https://www.sierraleonetenders.com/tender/printing-numeracy-student-workbooks-and-teachers-guides-there-will-be-public-bid-opening-tuesday-22-9232e5f.php",
       "keyContact": "未明确",
       "budgetAmountCNY": null,
-      "grade": "B",
+      "grade": "A",
       "gradeLabel": {
-        "zh": "开放（截止日期需核实）",
-        "en": "Open (verify deadline)"
+        "zh": "值得行动",
+        "en": "Act on it"
       },
       "nextAction": {
-        "zh": "核实截止时间与资格要求",
-        "en": "Verify deadline and eligibility requirements"
+        "zh": "立即联系采购方确认资格与细节。",
+        "en": "Contact the procuring authority immediately to confirm eligibility and details."
       },
       "status": {
         "zh": "开放",
         "en": "Open"
       },
       "notes": {
-        "zh": "UNICEF Sierra Leone tender, public bid opening scheduled for 2026-12-22 14:00 GMT (submission deadline not explicitly stated in snippet).",
-        "en": "UNICEF Sierra Leone tender, public bid opening scheduled for 2026-12-22 14:00 GMT (submission deadline not explicitly stated in snippet)."
+        "zh": "招标页面标注投标截止 21 Dec 2026；22 Dec 2026 14:00 GMT 是公开开标时间，不是投标截止时间。重复转载的同一公告已合并。",
+        "en": "The listing gives a bid deadline of 21 Dec 2026; 22 Dec 2026 14:00 GMT is the public bid-opening time, not the submission deadline. Duplicate relistings of the same notice were merged."
       },
       "id": 144,
       "daysRemaining": 0
@@ -815,8 +815,8 @@
         "en": "Textbook supply tender by Mpanga Secondary School, Uganda."
       },
       "quantity": {
-        "zh": "Text books",
-        "en": "Text books"
+        "zh": "未明确",
+        "en": "Not specified"
       },
       "specs": {
         "zh": "未明确",
@@ -824,8 +824,8 @@
       },
       "fundingSource": "政府",
       "publishDate": "2026-12-09",
-      "deadlineLocal": "2026-12-22",
-      "deadlineBeijing": "2026-12-22 06:00",
+      "deadlineLocal": "2026-12-22 (end of day)",
+      "deadlineBeijing": "2026-12-23 04:59",
       "currency": "未明确",
       "intlSuppliersAllowed": {
         "zh": "未明确",
@@ -840,23 +840,23 @@
       "budgetAmountCNY": null,
       "grade": "B",
       "gradeLabel": {
-        "zh": "开放（截止日期需核实）",
-        "en": "Open (verify deadline)"
+        "zh": "需核实",
+        "en": "Needs verification"
       },
       "nextAction": {
-        "zh": "核实截止时间与资格要求",
-        "en": "Verify deadline and eligibility requirements"
+        "zh": "联系采购方确认是否允许国际供应商及教材范围。",
+        "en": "Contact the procuring authority to confirm if international suppliers are allowed and the scope of textbooks."
       },
       "status": {
-        "zh": "开放（截止日期需核实）",
-        "en": "Open (verify deadline)"
+        "zh": "开放",
+        "en": "Open"
       },
       "notes": {
-        "zh": "Uganda tender for supply of textbooks, submission deadline not explicitly stated in snippet.",
-        "en": "Uganda tender for supply of textbooks, submission deadline not explicitly stated in snippet."
+        "zh": "招标页面标注截止日期 2026-12-22；这是教材供应标，是否涉及印刷及是否允许国际供应商需进一步核实。",
+        "en": "The listing gives a deadline of 22 Dec 2026. This is a textbook supply tender; whether it involves printing and whether international suppliers are eligible needs verification."
       },
       "id": 149,
-      "daysRemaining": 0
+      "daysRemaining": 1
     },
     {
       "sample": false,
@@ -945,32 +945,28 @@
       },
       "fundingSource": "Stichting Gewoon Speciaal Onderwijs",
       "publishDate": "2026-11-13",
-      "deadlineLocal": "2026-12-22",
-      "deadlineBeijing": "2026-12-22 06:00",
+      "deadlineLocal": "2027-01-07 12:00 CET",
+      "deadlineBeijing": "2027-01-07 19:00",
       "sourceUrl": "https://ted.europa.eu/en/notice/-/detail/791653-2026",
       "grade": "B",
       "gradeLabel": {
-        "zh": "开放（截止日期需核实）",
-        "en": "Open (verify deadline)"
+        "zh": "B-发邮件确认",
+        "en": "B — Confirm by email"
       },
       "nextAction": {
-        "zh": "核实截止时间与资格要求",
-        "en": "Verify deadline and eligibility requirements"
+        "zh": "打开公告页，核对是否允许欧盟以外的供应商投标（中国企业通常需要确认资格）、语言要求、交期与保函要求。",
+        "en": "Open the notice, check whether suppliers from outside the EU may bid (Chinese companies usually need to confirm eligibility), language, delivery date and guarantee requirements."
       },
       "status": {
-        "zh": "开放",
-        "en": "Open"
+        "zh": "新发现",
+        "en": "Newly discovered"
       },
       "notes": {
-        "zh": "TED 2026-791653, submission deadline not explicitly stated in snippet.",
-        "en": "TED 2026-791653, submission deadline not explicitly stated in snippet."
+        "zh": "来自欧盟 TED 官方检索接口（直接抓取，未经AI改写）。欧盟成员国教育部门招标多为本国语言，且不一定向中国供应商开放，以招标文件为准。",
+        "en": "Taken directly from the official TED search API (not web search, not AI-rewritten). EU education tenders are often in the national language and may not be open to Chinese suppliers; the tender documents decide."
       },
       "id": 152,
-      "daysRemaining": 0,
-      "quantity": {
-        "zh": "School books - Leermiddelen",
-        "en": "School books - Leermiddelen"
-      }
+      "daysRemaining": 17
     },
     {
       "sample": false,
@@ -998,9 +994,9 @@
         "en": "Not specified"
       },
       "fundingSource": "ILO",
-      "publishDate": "2026-12-20",
-      "deadlineLocal": "2026-12-22",
-      "deadlineBeijing": "2026-12-22 06:00",
+      "publishDate": "2026-11-25",
+      "deadlineLocal": "2026-12-02 05:00 (GMT+1)",
+      "deadlineBeijing": "2026-12-02 12:00",
       "currency": null,
       "intlSuppliersAllowed": {
         "zh": "未明确",
@@ -1013,29 +1009,25 @@
       "sourceUrl": "https://www.ungm.org/Public/Notice/323646",
       "keyContact": null,
       "budgetAmountCNY": null,
-      "grade": "B",
+      "grade": "D",
       "gradeLabel": {
-        "zh": "开放（截止日期需核实）",
-        "en": "Open (verify deadline)"
+        "zh": "D-已错过/归档",
+        "en": "D — Missed / archived"
       },
       "nextAction": {
-        "zh": "核实截止时间与资格要求",
-        "en": "Verify deadline and eligibility requirements"
+        "zh": "已过期，仅作参考。",
+        "en": "Past deadline; kept for reference only."
       },
       "status": {
-        "zh": "开放",
-        "en": "Open"
+        "zh": "已过期",
+        "en": "Expired"
       },
       "notes": {
-        "zh": "UNGM ILO Mongolia RFQ, submission deadline not explicitly stated in snippet.",
-        "en": "UNGM ILO Mongolia RFQ, submission deadline not explicitly stated in snippet."
+        "zh": "UNGM 官方页面显示截止时间为 2026-12-02 05:00 (GMT+1)，并已标记 Expired。该记录在 2026-12-20 才被发现，已过期。",
+        "en": "The UNGM notice page gives a deadline of 2 Dec 2026 05:00 (GMT+1) and marks it Expired. This record was only discovered on 20 Dec 2026, after the deadline."
       },
       "id": 153,
-      "quantity": {
-        "zh": "Project Knowledge Products and Training Materials",
-        "en": "Project Knowledge Products and Training Materials"
-      },
-      "daysRemaining": 0
+      "daysRemaining": -20
     },
     {
       "sample": false,
@@ -1060,32 +1052,28 @@
       },
       "fundingSource": "Stichting Openbaar Voortgezet Onderwijs Gouda",
       "publishDate": "2026-11-13",
-      "deadlineLocal": "2026-12-22",
-      "deadlineBeijing": "2026-12-22 06:00",
+      "deadlineLocal": "2027-01-13 09:00 CET",
+      "deadlineBeijing": "2027-01-13 16:00",
       "sourceUrl": "https://ted.europa.eu/en/notice/-/detail/790637-2026",
       "grade": "B",
       "gradeLabel": {
-        "zh": "开放（截止日期需核实）",
-        "en": "Open (verify deadline)"
+        "zh": "B-发邮件确认",
+        "en": "B — Confirm by email"
       },
       "nextAction": {
-        "zh": "核实截止时间与资格要求",
-        "en": "Verify deadline and eligibility requirements"
+        "zh": "打开公告页，核对是否允许欧盟以外的供应商投标（中国企业通常需要确认资格）、语言要求、交期与保函要求。",
+        "en": "Open the notice, check whether suppliers from outside the EU may bid (Chinese companies usually need to confirm eligibility), language, delivery date and guarantee requirements."
       },
       "status": {
-        "zh": "开放",
-        "en": "Open"
+        "zh": "新发现",
+        "en": "Newly discovered"
       },
       "notes": {
-        "zh": "TED 2026-790637, submission deadline not explicitly stated in snippet.",
-        "en": "TED 2026-790637, submission deadline not explicitly stated in snippet."
+        "zh": "来自欧盟 TED 官方检索接口（直接抓取，未经AI改写）。欧盟成员国教育部门招标多为本国语言，且不一定向中国供应商开放，以招标文件为准。",
+        "en": "Taken directly from the official TED search API (not web search, not AI-rewritten). EU education tenders are often in the national language and may not be open to Chinese suppliers; the tender documents decide."
       },
       "id": 154,
-      "daysRemaining": 0,
-      "quantity": {
-        "zh": "School books",
-        "en": "School books"
-      }
+      "daysRemaining": 23
     }
   ],
   "searchHealth": {
