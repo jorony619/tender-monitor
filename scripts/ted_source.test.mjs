@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { fetchTedCandidates, parseTedDate, pickText, tedToProject, isTextbookNotice, pruneTedRows, isOpenCallType } from "./ted_source.mjs";
+import { fetchTedCandidates, parseTedDate, parseTedDeadline, pickText, tedToProject, isTextbookNotice, pruneTedRows, isOpenCallType } from "./ted_source.mjs";
 
 const log = { log() {}, warn() {} };
 const NOTICES = { notices: [
@@ -13,6 +13,9 @@ test("helpers", () => {
   assert.equal(pickText({ fra: "a", eng: ["b"] }), "b");
   assert.deepEqual(parseTedDate("2026-12-20T12:00:00+01:00"), { ymd: "2026-12-20", beijing: "2026-12-20 19:00" });
   assert.equal(parseTedDate("2026-12-20+01:00").beijing, "2026-12-20 23:59");
+  assert.deepEqual(parseTedDeadline(["2027-01-13+01:00"], ["09:00:00+01:00"]), { ymd: "2027-01-13", beijing: "2027-01-13 16:00" });
+  assert.deepEqual(parseTedDeadline("2027-01-07+01:00", ["12:00:00+01:00"]), { ymd: "2027-01-07", beijing: "2027-01-07 19:00" });
+  assert.deepEqual(parseTedDeadline("2027-01-13+01:00", undefined), { ymd: "2027-01-13", beijing: "2027-01-13 23:59" });
 });
 test("fetch + filter", async () => {
   const r = await fetchTedCandidates({ fetchWithTimeout: async () => ok(NOTICES), today: "2026-12-02", logger: log });
@@ -40,7 +43,7 @@ test("falls back to the minimal field set when TED rejects a field name", async 
   };
   const r = await fetchTedCandidates({ fetchWithTimeout: f, today: "2026-12-02", logger: log });
   assert.equal(r.error, null); assert.ok(!r.blocked);
-  assert.deepEqual(bodies, [7, 6, 4]);
+  assert.deepEqual(bodies, [8, 6, 4]);
   assert.equal(r.items.length, 1);
 });
 

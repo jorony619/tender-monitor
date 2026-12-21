@@ -27,7 +27,7 @@ import { fetchOsceCandidates } from "./osce_source.mjs";
 import { fetchUngmCandidates } from "./ungm_source.mjs";
 import { sendWechat, buildReminderMessage } from "./notify.mjs";
 import { fetchTedCandidates, pruneTedRows } from "./ted_source.mjs";
-import { collectDeadlineReminders, formatLeft } from "./reminders.mjs";
+import { collectDeadlineReminders, formatLeft, deadlineMs } from "./reminders.mjs";
 import { expireStaleProjects } from "./expire.mjs";
 import { normalizeTitleForCompare, hasRelevantScope, isGenericNonTenderPage, isNearDuplicateTender, isAlreadyExpired, repairStatusInconsistencies } from "./quality.mjs";
 import { SEARCH_QUERIES } from "./queries.mjs";
@@ -566,11 +566,12 @@ STRICT RULES:
 DEADLINE / RECENCY RULE (read carefully — this has been a recurring error):
 - NEVER assign grade A or B unless you can see a specific deadline date in the search result content AND that date is on or after today (${new Date().toISOString().slice(0, 10)}). "Invitation to bid" or similar wording does NOT by itself mean the tender is still open — many procurement portals keep old, expired notices permanently online and searchable.
 - Do NOT put an already-expired tender into "new" as a newly discovered opportunity. If its submission deadline is before today, list it in "skipped" instead.
+- Existing tracked entries are READ-ONLY. Do NOT return an "updates" array and do NOT propose changes to any existing project's fields (deadline, status, grade, quantity, notes, etc.). If a result refers to an existing project, skip it with reason 已收录; only return genuinely new projects.
 - A "public bid opening" date is when bids are opened, NOT the submission deadline. Use the closing/submission deadline. If the result only gives a bid-opening date, treat the submission deadline as unconfirmed rather than copying that date.
 - Reference/project numbers often encode a year (e.g. "LITB-2024-9190307", "ITB-2025-...") — if the number implies a year clearly in the past relative to today, treat the tender as very likely expired (grade D) even if no explicit deadline is visible, unless the search result content explicitly confirms it is still open.
 - If you cannot find or confirm a specific, still-valid deadline for a result, grade it C at most (never A or B), and set status/notes to say the deadline could not be confirmed and needs verification — do not present it as an urgent, actionable opportunity.
 
-Existing tracked entries (for context — check if any search result updates their status):
+Existing tracked entries (for avoiding duplicates only — never modify them):
 ${JSON.stringify(existingSummary, null, 2)}
 
 Raw search results (title / link / snippet / publish_date):
@@ -580,23 +581,17 @@ ${SCHEMA_NOTE}
 
 Return ONLY a JSON object, no prose, no markdown fences, with this shape:
 {
-  "updates": [ { "id": <existing id>, ...only fields that changed... } ],
   "new": [ <full project objects for genuinely new tenders supported by the search results> ],
   "skipped": [ { "n": <the [number] of the search result as listed>, "reason": "<one short phrase in Chinese: why this result was NOT added, e.g. 成交公告 / 已过期 / 非教材印刷 / 金额低于50万 / 目录页 / 已收录>" } ]
 }
 A missing amount is NEVER a valid reason to put a domestic result in "skipped" (see DOMESTIC AMOUNT RULE): an open domestic printing tender of an education buyer with no stated amount MUST go into "new" with budgetAmountCNY null and grade C. Workbook / practice-sheet / exam-paper printing (e.g. 课时练, 同步练习, 试卷印刷) counts as educational-material printing.
 "skipped" must cover EVERY search result you did not turn into a new entry (one line each, keep reasons very short).
-If nothing new or changed, return {"updates": [], "new": [], "skipped": [...]}.`;
+If nothing is new, return {"new": [], "skipped": [...]}.`;
 }
 
 function recomputeDays(p) {
-  if (p.deadlineBeijing) {
-    const m = String(p.deadlineBeijing).match(/(\d{4})-(\d{2})-(\d{2})/);
-    if (m) {
-      const deadline = Date.UTC(+m[1], +m[2] - 1, +m[3]) - 8 * 3600 * 1000;
-      p.daysRemaining = Math.round((deadline - Date.now()) / 86400000);
-    }
-  }
+  const deadline = deadlineMs(p);
+  if (deadline !== null) p.daysRemaining = Math.floor((deadline - Date.now()) / 86400000);
   return p;
 }
 
@@ -712,12 +707,11 @@ async function main() {
   const cleaned = raw2.replace(/^```json\s*/i, "").replace(/```$/, "").trim();
   const jsonMatch = cleaned.match(/\{[\s\S]*\}/);
 
-  let updates = [];
   let newItems = [];
   if (jsonMatch) {
     try {
       const parsed = JSON.parse(jsonMatch[0]);
-      updates = parsed.updates || [];
+      const proposedUpdates = Array.isArray(parsed.updates) ? parsed.updates : [];
       newItems = parsed.new || [];
       const skipped = Array.isArray(parsed.skipped) ? parsed.skipped : [];
       if (skipped.length) {
@@ -727,7 +721,10 @@ async function main() {
           console.log(`  skipped [${sk.n}] ${h ? String(h.title || "").slice(0, 60) : "?"} -> ${sk.reason}`);
         });
       }
-      console.log(`Model returned ${newItems.length} new item(s) and ${updates.length} update(s).`);
+      if (proposedUpdates.length) {
+        console.warn(`Ignoring ${proposedUpdates.length} AI-proposed update(s) to existing projects; existing rows are read-only.`);
+      }
+      console.log(`Model returned ${newItems.length} new item(s).`);
       newItems.forEach(it => console.log(`  model proposed: [${it.region || "?"}] ${String(it.projectName || "").slice(0, 80)} | amount=${it.budgetAmountCNY ?? "null"} | grade=${it.grade || "?"}`));
     } catch (e) {
       console.warn("Failed to parse GLM JSON output:", e.message);
@@ -816,16 +813,6 @@ function sanityCheckGrade(item) {
 
   return item;
 }
-
-  for (const upd of updates) {
-    const target = projects.find(p => p.id === upd.id);
-    if (target) {
-      Object.assign(target, upd, { id: target.id });
-      sanityCheckGrade(target);
-      changed = true;
-      console.log(`Updated project #${target.id}: ${target.projectName || target.sourcePlatform}`);
-    }
-  }
 
 function normalizeKey(name, issuer) {
   return [normalizeTitleForCompare(name), String(issuer || "").trim().toLowerCase().replace(/\s+/g, " ")].filter(Boolean).join("|");
