@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-22T19:48:19.441Z",
+  "lastUpdated": "2026-12-23T06:57:46.744Z",
   "projects": [
     {
       "id": 1,
@@ -551,7 +551,7 @@
         "en": "Project includes 'various printing services', confirm if it covers textbooks/workbooks; deadline was 04 Dec, may be expired, verify."
       },
       "id": 141,
-      "daysRemaining": -19
+      "daysRemaining": -20
     },
     {
       "sample": false,
@@ -727,7 +727,7 @@
         "en": "The listing gives a bid deadline of 21 Dec 2026; 22 Dec 2026 14:00 GMT is the public bid-opening time, not the submission deadline. Duplicate relistings of the same notice were merged."
       },
       "id": 144,
-      "daysRemaining": -1
+      "daysRemaining": -2
     },
     {
       "sample": false,
@@ -856,7 +856,7 @@
         "en": "The listing gives a deadline of 22 Dec 2026. This is a textbook supply tender; whether it involves printing and whether international suppliers are eligible needs verification."
       },
       "id": 149,
-      "daysRemaining": 0
+      "daysRemaining": -1
     },
     {
       "sample": false,
@@ -1027,7 +1027,7 @@
         "en": "The UNGM notice page gives a deadline of 2 Dec 2026 05:00 (GMT+1) and marks it Expired. This record was only discovered on 20 Dec 2026, after the deadline."
       },
       "id": 153,
-      "daysRemaining": -21
+      "daysRemaining": -22
     },
     {
       "sample": false,
@@ -1134,11 +1134,76 @@
         "d1": true,
         "d3": true
       }
+    },
+    {
+      "sample": false,
+      "verified": true,
+      "region": "international",
+      "discoveryDate": "2026-12-23",
+      "sourcePlatform": "TendersAndBids",
+      "issuer": "Sierra Leone",
+      "country": {
+        "zh": "塞拉利昂",
+        "en": "Sierra Leone"
+      },
+      "projectName": "Printing of Numeracy Student Workbooks and Teachers Guides. there will be a Public Bid Opening on Tuesday 22Nd December 2026 at 14:00Hrs Gmt.",
+      "projectNo": "3017932247",
+      "projectType": {
+        "zh": "印刷服务",
+        "en": "Printing Services"
+      },
+      "summary": {
+        "zh": "印制算术学生练习册及教师指南。",
+        "en": "Printing of Numeracy Student Workbooks and Teachers Guides. there will be a Public Bid Opening on Tuesday 22Nd December 2026 at 14:00Hrs Gmt."
+      },
+      "quantity": {
+        "zh": "未明确",
+        "en": "Not specified"
+      },
+      "specs": {
+        "zh": "算术学生练习册及教师指南",
+        "en": "Numeracy Student Workbooks and Teachers Guides"
+      },
+      "fundingSource": "UNICEF",
+      "publishDate": "2026-12-23",
+      "deadlineLocal": "2026-12-22",
+      "deadlineBeijing": "2026-12-23 20:00",
+      "currency": "未明确",
+      "intlSuppliersAllowed": {
+        "zh": "未明确",
+        "en": "Not specified"
+      },
+      "locallyRestricted": {
+        "zh": "未明确",
+        "en": "Not specified"
+      },
+      "sourceUrl": "https://www.tendersandbids.com/tenders/3017932247",
+      "keyContact": "未明确",
+      "budgetAmountCNY": null,
+      "grade": "C",
+      "gradeLabel": {
+        "zh": "C-状态已自动校正，需核实",
+        "en": "C — Status corrected, needs verification"
+      },
+      "nextAction": {
+        "zh": "不适用",
+        "en": "Not applicable"
+      },
+      "status": {
+        "zh": "开放（截止日期需核实）",
+        "en": "Open (verify deadline)"
+      },
+      "notes": {
+        "zh": "投标截止日为2026年12月22日（GMT），早于今日。 Bid closing date is 2026-12-22 (GMT), earlier than today. [自动校正：截止日期仍在未来，但原状态误标为已过期；已改为 C 类，需人工确认]",
+        "en": "Bid closing date is 2026-12-22 (GMT), earlier than today. [Auto-corrected: the deadline is still in the future but the row was marked expired; changed to grade C for manual review]"
+      },
+      "id": 156,
+      "daysRemaining": 0
     }
   ],
   "searchHealth": {
     "status": "ok",
-    "checkedAt": "2026-12-22T07:26:01.365Z",
+    "checkedAt": "2026-12-23T06:57:46.744Z",
     "searches": {
       "attempted": 22,
       "failed": 0
