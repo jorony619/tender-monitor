@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-23T19:27:19.857Z",
+  "lastUpdated": "2026-12-24T07:09:28.995Z",
   "projects": [
     {
       "id": 1,
@@ -551,7 +551,7 @@
         "en": "Project includes 'various printing services', confirm if it covers textbooks/workbooks; deadline was 04 Dec, may be expired, verify."
       },
       "id": 141,
-      "daysRemaining": -20
+      "daysRemaining": -21
     },
     {
       "sample": false,
@@ -727,7 +727,7 @@
         "en": "The listing gives a bid deadline of 21 Dec 2026; 22 Dec 2026 14:00 GMT is the public bid-opening time, not the submission deadline. Duplicate relistings of the same notice were merged."
       },
       "id": 144,
-      "daysRemaining": -2
+      "daysRemaining": -3
     },
     {
       "sample": false,
@@ -856,7 +856,7 @@
         "en": "The listing gives a deadline of 22 Dec 2026. This is a textbook supply tender; whether it involves printing and whether international suppliers are eligible needs verification."
       },
       "id": 149,
-      "daysRemaining": -1
+      "daysRemaining": -2
     },
     {
       "sample": false,
@@ -1027,7 +1027,7 @@
         "en": "The UNGM notice page gives a deadline of 2 Dec 2026 05:00 (GMT+1) and marks it Expired. This record was only discovered on 20 Dec 2026, after the deadline."
       },
       "id": 153,
-      "daysRemaining": -22
+      "daysRemaining": -23
     },
     {
       "sample": false,
@@ -1203,7 +1203,7 @@
   ],
   "searchHealth": {
     "status": "ok",
-    "checkedAt": "2026-12-23T06:57:46.744Z",
+    "checkedAt": "2026-12-24T07:09:28.995Z",
     "searches": {
       "attempted": 22,
       "failed": 0
