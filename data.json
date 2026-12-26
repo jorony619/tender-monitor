@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-25T07:29:47.750Z",
+  "lastUpdated": "2026-12-26T07:02:52.757Z",
   "projects": [
     {
       "id": 1,
@@ -34,7 +34,7 @@
       "publishDate": "2026-06-05",
       "deadlineLocal": "2026-06-15 10:00 GMT",
       "deadlineBeijing": "2026-06-15 18:00",
-      "daysRemaining": -193,
+      "daysRemaining": -194,
       "grade": "D",
       "gradeLabel": {
         "zh": "D-已错过/归档",
@@ -145,7 +145,7 @@
         "en": "Tender number LITB-2024-9190307 indicates 2024, deadline 2024-05-30, long expired."
       },
       "id": 47,
-      "daysRemaining": -940
+      "daysRemaining": -941
     },
     {
       "id": 51,
@@ -181,7 +181,7 @@
       "publishDate": "2026-11-02",
       "deadlineLocal": "2026-11-24 23:30 PNG time (UTC+10)",
       "deadlineBeijing": "2026-11-24 21:30",
-      "daysRemaining": -31,
+      "daysRemaining": -32,
       "currency": "PGK；国际投标人用USD / PGK; USD for international bidders",
       "deliveryTerms": "DAP (Incoterms 2020)（附件4按FCA报价，两者冲突，需澄清）",
       "deliveryLocation": "莱城港（8个省）；莫尔兹比港Motukea（中央省）/ Lae Port (8 provinces); Port Moresby Motukea (Central)",
@@ -342,7 +342,7 @@
         "en": "Taken directly from the public OSCE procurement portal listing (not web search, not AI-rewritten). Procedure: Request for Quotation (RFQ). Eligibility (registration certificate, years of experience, local licence/ISBN, etc.) is set by the bidding documents — do not assume foreign suppliers are allowed; submissions are normally by email only."
       },
       "id": 53,
-      "daysRemaining": -39
+      "daysRemaining": -40
     },
     {
       "sample": false,
@@ -388,7 +388,7 @@
         "en": "Taken directly from the public OSCE procurement portal listing (not web search, not AI-rewritten). Procedure: Request for Quotation (RFQ). Eligibility (registration certificate, years of experience, local licence/ISBN, etc.) is set by the bidding documents — do not assume foreign suppliers are allowed; submissions are normally by email only."
       },
       "id": 54,
-      "daysRemaining": -32
+      "daysRemaining": -33
     },
     {
       "sample": false,
@@ -434,7 +434,7 @@
         "en": "Taken directly from the public OSCE procurement portal listing (not web search, not AI-rewritten). Procedure: Request for Quotation (RFQ). Eligibility (registration certificate, years of experience, local licence/ISBN, etc.) is set by the bidding documents — do not assume foreign suppliers are allowed; submissions are normally by email only."
       },
       "id": 55,
-      "daysRemaining": -22
+      "daysRemaining": -23
     },
     {
       "sample": false,
@@ -551,7 +551,7 @@
         "en": "Project includes 'various printing services', confirm if it covers textbooks/workbooks; deadline was 04 Dec, may be expired, verify."
       },
       "id": 141,
-      "daysRemaining": -22
+      "daysRemaining": -23
     },
     {
       "sample": false,
@@ -727,7 +727,7 @@
         "en": "The listing gives a bid deadline of 21 Dec 2026; 22 Dec 2026 14:00 GMT is the public bid-opening time, not the submission deadline. Duplicate relistings of the same notice were merged."
       },
       "id": 144,
-      "daysRemaining": -4
+      "daysRemaining": -5
     },
     {
       "sample": false,
@@ -856,7 +856,7 @@
         "en": "The listing gives a deadline of 22 Dec 2026. This is a textbook supply tender; whether it involves printing and whether international suppliers are eligible needs verification."
       },
       "id": 149,
-      "daysRemaining": -3
+      "daysRemaining": -4
     },
     {
       "sample": false,
@@ -966,7 +966,7 @@
         "en": "Taken directly from the official TED search API (not web search, not AI-rewritten). EU education tenders are often in the national language and may not be open to Chinese suppliers; the tender documents decide."
       },
       "id": 152,
-      "daysRemaining": 13
+      "daysRemaining": 12
     },
     {
       "sample": false,
@@ -1027,7 +1027,7 @@
         "en": "The UNGM notice page gives a deadline of 2 Dec 2026 05:00 (GMT+1) and marks it Expired. This record was only discovered on 20 Dec 2026, after the deadline."
       },
       "id": 153,
-      "daysRemaining": -24
+      "daysRemaining": -25
     },
     {
       "sample": false,
@@ -1073,7 +1073,7 @@
         "en": "Taken directly from the official TED search API (not web search, not AI-rewritten). EU education tenders are often in the national language and may not be open to Chinese suppliers; the tender documents decide."
       },
       "id": 154,
-      "daysRemaining": 19
+      "daysRemaining": 18
     },
     {
       "sample": false,
@@ -1129,7 +1129,7 @@
         "en": "Bid closing and bid opening are on the same day; confirm the actual submission deadline (usually 1-3 days before opening) and prepare immediately."
       },
       "id": 155,
-      "daysRemaining": -3,
+      "daysRemaining": -4,
       "reminded": {
         "d1": true,
         "d3": true
@@ -1198,12 +1198,12 @@
         "en": "Bid closing date is 2026-12-22 (GMT), earlier than today. [Auto-corrected: the deadline is still in the future but the row was marked expired; changed to grade C for manual review]"
       },
       "id": 156,
-      "daysRemaining": -2
+      "daysRemaining": -3
     }
   ],
   "searchHealth": {
     "status": "ok",
-    "checkedAt": "2026-12-25T07:29:47.750Z",
+    "checkedAt": "2026-12-26T07:02:52.757Z",
     "searches": {
       "attempted": 22,
       "failed": 0
