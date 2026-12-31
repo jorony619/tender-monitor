@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-31T01:29:38.443Z",
+  "lastUpdated": "2026-12-31T07:46:19.461Z",
   "projects": [
     {
       "id": 1,
@@ -1027,7 +1027,7 @@
         "en": "The UNGM notice page gives a deadline of 2 Dec 2026 05:00 (GMT+1) and marks it Expired. This record was only discovered on 20 Dec 2026, after the deadline."
       },
       "id": 153,
-      "daysRemaining": -29
+      "daysRemaining": -30
     },
     {
       "sample": false,
@@ -1245,16 +1245,137 @@
       },
       "id": 157,
       "daysRemaining": 18
+    },
+    {
+      "sample": false,
+      "verified": true,
+      "discoveryDate": "2026-12-31",
+      "sourcePlatform": "GTAI (German Trade & Invest)",
+      "issuer": "Eswatini Ministry of Tertiary Education, Science and Technology",
+      "country": {
+        "zh": "斯威士兰",
+        "en": "Eswatini"
+      },
+      "projectName": "Schulbücher und Unterrichtsmaterialien",
+      "projectNo": null,
+      "projectType": {
+        "zh": "印刷服务",
+        "en": "Printing Services"
+      },
+      "summary": {
+        "zh": "采购学校教材及教学材料",
+        "en": "Procurement of school textbooks and teaching materials"
+      },
+      "quantity": null,
+      "specs": null,
+      "fundingSource": "World Bank Group (IBRD)",
+      "publishDate": "2026-12-24",
+      "deadlineLocal": "2027-01-29",
+      "deadlineBeijing": "2027-01-29 00:00",
+      "currency": null,
+      "intlSuppliersAllowed": {
+        "zh": "未明确",
+        "en": "Not specified"
+      },
+      "locallyRestricted": {
+        "zh": "未明确",
+        "en": "Not specified"
+      },
+      "sourceUrl": "https://www.gtai.de/de/trade/eswatini/ausschreibungen-projekte/schulbuecher-und-unterrichtsmaterialien--2051568",
+      "keyContact": null,
+      "budgetAmountCNY": null,
+      "grade": "B",
+      "gradeLabel": {
+        "zh": "开放但需澄清",
+        "en": "Open but needs clarification"
+      },
+      "nextAction": {
+        "zh": "联系招标方确认是否接受国际供应商及详细要求",
+        "en": "Contact the buyer to confirm eligibility for international suppliers and detailed requirements"
+      },
+      "status": {
+        "zh": "新发现",
+        "en": "Newly discovered"
+      },
+      "notes": {
+        "zh": "截止日期为2027年1月29日，项目内容明确为教材印刷，但未明确是否接受国际投标。",
+        "en": "Deadline is 29 Jan 2027; scope clearly involves textbook printing, but international eligibility is not specified."
+      },
+      "id": 158,
+      "region": "international",
+      "daysRemaining": 28
+    },
+    {
+      "sample": false,
+      "verified": true,
+      "discoveryDate": "2026-12-31",
+      "sourcePlatform": "ADB Official",
+      "issuer": "Asian Development Bank",
+      "country": {
+        "zh": "图瓦卢",
+        "en": "Tuvalu"
+      },
+      "projectName": "Invitation for Bids",
+      "projectNo": null,
+      "projectType": {
+        "zh": "印刷服务",
+        "en": "Printing Services"
+      },
+      "summary": {
+        "zh": "邀请投标：印刷、出版及教学材料采购",
+        "en": "Invitation to bid: procurement of printing, publishing and teaching materials"
+      },
+      "quantity": null,
+      "specs": null,
+      "fundingSource": "Asian Development Bank",
+      "publishDate": null,
+      "deadlineLocal": "2027-01-25",
+      "deadlineBeijing": "2027-01-25 14:00",
+      "currency": null,
+      "intlSuppliersAllowed": {
+        "zh": "国际投标",
+        "en": "International bidding"
+      },
+      "locallyRestricted": {
+        "zh": "否",
+        "en": "No"
+      },
+      "sourceUrl": "https://www.adb.org/node/1193516",
+      "keyContact": null,
+      "budgetAmountCNY": null,
+      "grade": "A",
+      "gradeLabel": {
+        "zh": "清晰开放，国际供应商可投标，值得今日跟进",
+        "en": "Clear and open, international suppliers allowed, worth acting on today"
+      },
+      "nextAction": {
+        "zh": "立即下载投标文件并确认投标资格",
+        "en": "Download tender documents immediately and confirm eligibility"
+      },
+      "status": {
+        "zh": "新发现",
+        "en": "Newly discovered"
+      },
+      "notes": {
+        "zh": "截标时间为2027年1月25日14:00 UTC+12，符合A类标准；投标文件及范围可在ADB页面查看。",
+        "en": "Closing time is 14:00 Tuvalu time on 25 Jan 2027; meets Grade A criteria. Full documents available on ADB page."
+      },
+      "id": 159,
+      "region": "international",
+      "daysRemaining": 24
     }
   ],
   "searchHealth": {
-    "status": "ok",
-    "checkedAt": "2026-12-30T07:42:52.180Z",
+    "status": "degraded",
+    "checkedAt": "2026-12-31T07:46:19.461Z",
     "searches": {
       "attempted": 22,
       "failed": 0
     },
     "modelError": null,
-    "message": null
+    "message": {
+      "zh": "OSCE官方采购网站本次抓取失败或解析为0条，本次未覆盖OSCE，请检查 Actions 日志（页面结构可能变了）。",
+      "en": "The OSCE procurement portal fetch failed or parsed 0 rows this run, so OSCE was NOT covered — check the Actions log (the page markup may have changed)."
+    }
   }
 }
