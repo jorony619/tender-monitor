@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2027-01-01T01:47:40.680Z",
+  "lastUpdated": "2027-01-01T07:57:13.960Z",
   "projects": [
     {
       "id": 1,
@@ -1027,7 +1027,7 @@
         "en": "The UNGM notice page gives a deadline of 2 Dec 2026 05:00 (GMT+1) and marks it Expired. This record was only discovered on 20 Dec 2026, after the deadline."
       },
       "id": 153,
-      "daysRemaining": -30
+      "daysRemaining": -31
     },
     {
       "sample": false,
@@ -1316,7 +1316,7 @@
       },
       "id": 159,
       "region": "international",
-      "daysRemaining": 24
+      "daysRemaining": 23
     },
     {
       "sample": false,
@@ -1363,11 +1363,77 @@
       },
       "id": 160,
       "daysRemaining": 17
+    },
+    {
+      "sample": false,
+      "verified": true,
+      "region": "domestic",
+      "discoveryDate": "2027-01-01",
+      "sourcePlatform": "吉林省公共资源交易公共服务平台",
+      "issuer": "吉林通用航空职业技术学院",
+      "country": {
+        "zh": "中国",
+        "en": "China"
+      },
+      "projectName": "吉林通用航空职业技术学院2026年双元教材开发项目",
+      "projectNo": "采购计划-[2026]-03373号-2次J2026ZCY176",
+      "projectType": {
+        "zh": "采购公告",
+        "en": "Procurement Notice"
+      },
+      "summary": {
+        "zh": "吉林通用航空职业技术学院2026年双元教材开发项目采购项目的潜在供应商应在政采云平台线上获取采购文件，并于2027-01-04前提交响应文件。",
+        "en": "Potential suppliers for the Jilin General Aviation Vocational Technology College 2026 Dual-Track Textbook Development Project should obtain the bidding documents online via the Zhengcaiyun platform and submit responses by 2027-01-04."
+      },
+      "quantity": {
+        "zh": "未明确",
+        "en": "Not specified"
+      },
+      "specs": {
+        "zh": "未明确",
+        "en": "Not specified"
+      },
+      "fundingSource": "未明确",
+      "publishDate": "2026-12-15",
+      "deadlineLocal": "2027-01-04 13:05",
+      "deadlineBeijing": "2027-01-04 13:05",
+      "currency": "人民币",
+      "intlSuppliersAllowed": {
+        "zh": "未明确",
+        "en": "Not specified"
+      },
+      "locallyRestricted": {
+        "zh": "未明确",
+        "en": "Not specified"
+      },
+      "sourceUrl": "http://www.jl.gov.cn/ggzy/jlsggzy/jlsjyxx/jlszfcg/ccszccggg/202612/t20261215_9764018.html",
+      "keyContact": "未明确",
+      "budgetAmountCNY": null,
+      "grade": "C",
+      "gradeLabel": {
+        "zh": "需核实",
+        "en": "Needs verification"
+      },
+      "nextAction": {
+        "zh": "检查是否仍为教材/教辅印刷服务；核实预算金额及是否面向国际供应商。",
+        "en": "Check whether this is still a textbook/educational-material printing service; verify budget amount and whether international suppliers are allowed."
+      },
+      "status": {
+        "zh": "进行中",
+        "en": "Ongoing"
+      },
+      "notes": {
+        "zh": "来源未明确是否仅限本地供应商；预算金额未在结果中显示。 公告未写明预算/金额，需核实是否达到50万元门槛。",
+        "en": "Source does not specify whether only local suppliers are allowed; budget amount not shown in the result. No budget/amount stated in the notice; verify it meets the RMB 500,000 threshold."
+      },
+      "id": 161,
+      "amountUnverified": true,
+      "daysRemaining": 2
     }
   ],
   "searchHealth": {
     "status": "degraded",
-    "checkedAt": "2026-12-31T07:46:19.461Z",
+    "checkedAt": "2027-01-01T07:57:13.960Z",
     "searches": {
       "attempted": 22,
       "failed": 0
