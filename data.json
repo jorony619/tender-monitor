@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2026-12-31T20:24:23.258Z",
+  "lastUpdated": "2027-01-01T01:47:40.680Z",
   "projects": [
     {
       "id": 1,
@@ -551,7 +551,7 @@
         "en": "Project includes 'various printing services', confirm if it covers textbooks/workbooks; deadline was 04 Dec, may be expired, verify."
       },
       "id": 141,
-      "daysRemaining": -28
+      "daysRemaining": -29
     },
     {
       "sample": false,
@@ -727,7 +727,7 @@
         "en": "The listing gives a bid deadline of 21 Dec 2026; 22 Dec 2026 14:00 GMT is the public bid-opening time, not the submission deadline. Duplicate relistings of the same notice were merged."
       },
       "id": 144,
-      "daysRemaining": -10
+      "daysRemaining": -11
     },
     {
       "sample": false,
@@ -856,7 +856,7 @@
         "en": "The listing gives a deadline of 22 Dec 2026. This is a textbook supply tender; whether it involves printing and whether international suppliers are eligible needs verification."
       },
       "id": 149,
-      "daysRemaining": -9
+      "daysRemaining": -10
     },
     {
       "sample": false,
@@ -1322,7 +1322,7 @@
       "sample": false,
       "verified": true,
       "region": "international",
-      "discoveryDate": "2026-12-31",
+      "discoveryDate": "2027-01-01",
       "sourcePlatform": "TED 欧盟官方招标库 / TED (ted.europa.eu)",
       "issuer": "Stichting SWO",
       "country": {
