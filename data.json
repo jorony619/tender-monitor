@@ -1,5 +1,5 @@
 {
-  "lastUpdated": "2027-01-01T22:32:08.272Z",
+  "lastUpdated": "2027-01-02T07:36:44.376Z",
   "projects": [
     {
       "id": 1,
@@ -551,7 +551,7 @@
         "en": "Project includes 'various printing services', confirm if it covers textbooks/workbooks; deadline was 04 Dec, may be expired, verify."
       },
       "id": 141,
-      "daysRemaining": -29
+      "daysRemaining": -30
     },
     {
       "sample": false,
@@ -727,7 +727,7 @@
         "en": "The listing gives a bid deadline of 21 Dec 2026; 22 Dec 2026 14:00 GMT is the public bid-opening time, not the submission deadline. Duplicate relistings of the same notice were merged."
       },
       "id": 144,
-      "daysRemaining": -11
+      "daysRemaining": -12
     },
     {
       "sample": false,
@@ -1027,7 +1027,7 @@
         "en": "The UNGM notice page gives a deadline of 2 Dec 2026 05:00 (GMT+1) and marks it Expired. This record was only discovered on 20 Dec 2026, after the deadline."
       },
       "id": 153,
-      "daysRemaining": -31
+      "daysRemaining": -32
     },
     {
       "sample": false,
@@ -1316,7 +1316,7 @@
       },
       "id": 159,
       "region": "international",
-      "daysRemaining": 23
+      "daysRemaining": 22
     },
     {
       "sample": false,
@@ -1382,58 +1382,12 @@
       },
       "id": 161,
       "amountUnverified": true,
-      "daysRemaining": 2
-    },
-    {
-      "sample": false,
-      "verified": true,
-      "region": "international",
-      "discoveryDate": "2027-01-01",
-      "sourcePlatform": "TED 欧盟官方招标库 / TED (ted.europa.eu)",
-      "issuer": "Stichting SWO",
-      "country": {
-        "zh": "NLD",
-        "en": "NLD"
-      },
-      "projectName": "Netherlands – School books – Leermiddelen",
-      "projectNo": "800015-2026",
-      "projectType": {
-        "zh": "教材/出版物印刷",
-        "en": "Textbook / publication printing"
-      },
-      "summary": {
-        "zh": "Stichting SWO 在 TED 发布的公告：Netherlands – School books – Leermiddelen",
-        "en": "Notice published on TED by Stichting SWO: Netherlands – School books – Leermiddelen"
-      },
-      "fundingSource": "Stichting SWO",
-      "publishDate": "2026-11-17",
-      "deadlineLocal": "2027-01-18",
-      "deadlineBeijing": "2027-01-18 16:00",
-      "sourceUrl": "https://ted.europa.eu/en/notice/-/detail/800015-2026",
-      "grade": "B",
-      "gradeLabel": {
-        "zh": "B-发邮件确认",
-        "en": "B — Confirm by email"
-      },
-      "nextAction": {
-        "zh": "打开公告页，核对是否允许欧盟以外的供应商投标（中国企业通常需要确认资格）、语言要求、交期与保函要求。",
-        "en": "Open the notice, check whether suppliers from outside the EU may bid (Chinese companies usually need to confirm eligibility), language, delivery date and guarantee requirements."
-      },
-      "status": {
-        "zh": "新发现",
-        "en": "Newly discovered"
-      },
-      "notes": {
-        "zh": "来自欧盟 TED 官方检索接口（直接抓取，未经AI改写）。欧盟成员国教育部门招标多为本国语言，且不一定向中国供应商开放，以招标文件为准。",
-        "en": "Taken directly from the official TED search API (not web search, not AI-rewritten). EU education tenders are often in the national language and may not be open to Chinese suppliers; the tender documents decide."
-      },
-      "id": 162,
-      "daysRemaining": 16
+      "daysRemaining": 1
     }
   ],
   "searchHealth": {
     "status": "degraded",
-    "checkedAt": "2027-01-01T07:57:13.960Z",
+    "checkedAt": "2027-01-02T07:36:44.376Z",
     "searches": {
       "attempted": 22,
       "failed": 0
